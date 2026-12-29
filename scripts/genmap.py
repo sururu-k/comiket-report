@@ -145,6 +145,7 @@ TEMPLATE = r'''<!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <title>C109 購入カタログ — 会場マップ</title>
 <style>
 :root{
