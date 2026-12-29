@@ -21,7 +21,7 @@ button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .cover{position:relative;display:block;background:#000}
 .cover img{width:100%;aspect-ratio:800/1188;object-fit:cover;display:block}
 .day-badge{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.7);padding:2px 10px;border-radius:999px;font-size:.72rem;font-weight:700}
-.day-badge.d2{color:var(--acc2)}.day-badge.d3{color:var(--acc)}
+.day-badge.d1{color:#ffb347}.day-badge.d2{color:var(--acc2)}.day-badge.d3{color:var(--acc)}
 .body{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
 .body h3{font-size:.92rem;margin:0;line-height:1.4}
 .body h3 a{color:var(--ink);text-decoration:none}
@@ -46,6 +46,7 @@ footer{max-width:1200px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-
 </header>
 <div class="controls"><div class="inner">
 <button data-f="all" class="on">すべて</button>
+<button data-f="1">1日目</button>
 <button data-f="2">2日目</button>
 <button data-f="3">3日目</button>
 <span style="width:12px"></span>
@@ -65,6 +66,11 @@ footer{max-width:1200px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-
 <button data-c="プリキュア">プリキュア</button>
 <button data-c="NTR">NTR</button>
 <button data-c="グッズ">グッズ</button>
+<button data-c="Xいいね">Xいいね発</button>
+<button data-c="技術書">技術書</button>
+<button data-c="評論">評論</button>
+<button data-c="音声">音声</button>
+<button data-c="イベント">ブース/イベント</button>
 <span id="count"></span>
 </div></div>
 <div class="grid">
@@ -1772,7 +1778,7 @@ footer{max-width:1200px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-
     <p class="note">魔界のおもちゃ開発部がふたなりで売上1位を目指す第2話。</p>
   </div>
 </article>
-<article class="card" data-day="3" data-cats="男の娘 女装">
+<article class="card" data-day="3" data-cats="男の娘 女装 Xいいね">
   <a class="cover" href="https://x.com/8246aki/status/2036268489378373814" target="_blank" rel="noopener">
     <img src="assets/img/x8246aki.jpg" alt="要らないなら僕が彼氏くん貰っちゃうよ？" loading="lazy">
     <span class="day-badge d3">3日目</span>
@@ -1781,11 +1787,11 @@ footer{max-width:1200px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-
     <h3><a href="https://x.com/8246aki/status/2036268489378373814" target="_blank" rel="noopener">要らないなら僕が彼氏くん貰っちゃうよ？</a></h3>
     <p class="by">Scarlet Star / @8246aki</p>
     <div class="meta"><span class="price">500円</span><span class="stock ">会場頒布</span></div>
-    <div class="cats"><span class="cat">男の娘</span> <span class="cat">女装</span> </div>
+    <div class="cats"><span class="cat">男の娘</span> <span class="cat">女装</span> <span class="cat">Xいいね</span> </div>
     <p class="note">女装男子えち本。B5/42P/500円、3日目(12/31) 東2ナ-56a。女装男子が「彼氏くん貰っちゃう」系。Xいいね発。</p>
   </div>
 </article>
-<article class="card" data-day="3" data-cats="評論">
+<article class="card" data-day="3" data-cats="評論 Xいいね">
   <a class="cover" href="https://x.com/tototoheki/status/2036298958995104035" target="_blank" rel="noopener">
     <img src="assets/img/xtoheki.jpg" alt="二次元性癖大全 第4版第一刷" loading="lazy">
     <span class="day-badge d3">3日目</span>
@@ -1794,11 +1800,11 @@ footer{max-width:1200px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-
     <h3><a href="https://x.com/tototoheki/status/2036298958995104035" target="_blank" rel="noopener">二次元性癖大全 第4版第一刷</a></h3>
     <p class="by">とへきいろ / @tototoheki</p>
     <div class="meta"><span class="price">600円</span><span class="stock ">会場頒布</span></div>
-    <div class="cats"><span class="cat">評論</span> </div>
+    <div class="cats"><span class="cat">評論</span> <span class="cat">Xいいね</span> </div>
     <p class="note">成人向商業誌・同人誌の性癖を解説する本。A5/24P/フルカラー/600円、3日目 南2ホール g-02b。C108第3版から新性癖追加。おまけ:第5-8版で使える割引券。支払いは現金のみ・高額紙幣不可。Xいいね発。</p>
   </div>
 </article>
-<article class="card" data-day="3" data-cats="同人誌">
+<article class="card" data-day="3" data-cats="同人誌 Xいいね">
   <a class="cover" href="https://x.com/kuromiya_sakana/status/2036295990126252330" target="_blank" rel="noopener">
     <img src="assets/img/xkuromiya.jpg" alt="理解る後輩ちゃん5 新刊セット" loading="lazy">
     <span class="day-badge d3">3日目</span>
@@ -1807,11 +1813,11 @@ footer{max-width:1200px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-
     <h3><a href="https://x.com/kuromiya_sakana/status/2036295990126252330" target="_blank" rel="noopener">理解る後輩ちゃん5 新刊セット</a></h3>
     <p class="by">甘党こんてぃにゅー / @kuromiya_sakana</p>
     <div class="meta"><span class="price">2000円</span><span class="stock ">会場頒布</span></div>
-    <div class="cats"><span class="cat">同人誌</span> </div>
+    <div class="cats"><span class="cat">同人誌</span> <span class="cat">Xいいね</span> </div>
     <p class="note">「理解る後輩ちゃん」シリーズ新刊5。12/31 西め67b。新刊セット(新刊+アクスタ+ポストカード+クリアファイル+不織布バッグ)2000円。セット完売後は新刊単品500円+ポストカード付き。既刊「匿名後輩これくしょん」「理解る後輩ちゃん4」各500円。Xいいね発。</p>
   </div>
 </article>
-<article class="card" data-day="2" data-cats="にじさんじ">
+<article class="card" data-day="2" data-cats="にじさんじ Xいいね">
   <a class="cover" href="https://x.com/Lunch_boxer_/status/2036013855531819380" target="_blank" rel="noopener">
     <img src="assets/img/xlnc1.jpg" alt="にじそーぷ あみゃらぶこーす" loading="lazy">
     <span class="day-badge d2">2日目</span>
@@ -1820,11 +1826,11 @@ footer{max-width:1200px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-
     <h3><a href="https://x.com/Lunch_boxer_/status/2036013855531819380" target="_blank" rel="noopener">にじそーぷ あみゃらぶこーす</a></h3>
     <p class="by">LNC.launcher（こころ） / @Lunch_boxer_</p>
     <div class="meta"><span class="price">500円</span><span class="stock ">会場頒布</span></div>
-    <div class="cats"><span class="cat">にじさんじ</span> </div>
+    <div class="cats"><span class="cat">にじさんじ</span> <span class="cat">Xいいね</span> </div>
     <p class="note">公式運営のNNソープで童貞オタクくんが推しを指名する成人向け漫画。新刊B5/26P/500円、2日目(12/30) 南r-36a。FANZA専売あり。Xいいね発。</p>
   </div>
 </article>
-<article class="card" data-day="2" data-cats="にじさんじ">
+<article class="card" data-day="2" data-cats="にじさんじ Xいいね">
   <a class="cover" href="https://x.com/Lunch_boxer_/status/2036013855531819380" target="_blank" rel="noopener">
     <img src="assets/img/xlnc2.jpg" alt="天こころ 短編エロ漫画＆CG集" loading="lazy">
     <span class="day-badge d2">2日目</span>
@@ -1833,11 +1839,11 @@ footer{max-width:1200px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-
     <h3><a href="https://x.com/Lunch_boxer_/status/2036013855531819380" target="_blank" rel="noopener">天こころ 短編エロ漫画＆CG集</a></h3>
     <p class="by">LNC.launcher（こころ） / @Lunch_boxer_</p>
     <div class="meta"><span class="price">1000円</span><span class="stock ">会場頒布</span></div>
-    <div class="cats"><span class="cat">にじさんじ</span> </div>
+    <div class="cats"><span class="cat">にじさんじ</span> <span class="cat">Xいいね</span> </div>
     <p class="note">毎月公開していた短編エロ漫画とCGの中で人気の高いものをまとめた本。B5/44P/1000円、2日目 南r-36a。Xいいね発。</p>
   </div>
 </article>
-<article class="card" data-day="3" data-cats="評論">
+<article class="card" data-day="3" data-cats="評論 Xいいね">
   <a class="cover" href="https://x.com/aikawa222/status/2036387761945600025" target="_blank" rel="noopener">
     <img src="assets/img/xaikawa.jpg" alt="性犯罪者の迷言集2026" loading="lazy">
     <span class="day-badge d3">3日目</span>
@@ -1846,11 +1852,11 @@ footer{max-width:1200px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-
     <h3><a href="https://x.com/aikawa222/status/2036387761945600025" target="_blank" rel="noopener">性犯罪者の迷言集2026</a></h3>
     <p class="by">（あいかわ） / @aikawa222</p>
     <div class="meta"><span class="price">会場価格</span><span class="stock ">会場頒布</span></div>
-    <div class="cats"><span class="cat">評論</span> </div>
-    <p class="note">性犯罪加害者の無意識の言い訳・責任転嫁・加害目線を可視化し心理を読み解く本。「加害者の頭の中を図解で晒す」タブロイド系評論誌。3日目頒布。Xいいね発。</p>
+    <div class="cats"><span class="cat">評論</span> <span class="cat">Xいいね</span> </div>
+    <p class="note">性犯罪加害者の無意識の言い訳・責任転嫁・加害目線を可視化し心理を読み解く本。「加害者の頭の中を図解で晒す」タブロイド系評論誌。3日目 南1 q-06a。Xいいね発。</p>
   </div>
 </article>
-<article class="card" data-day="3" data-cats="グッズ">
+<article class="card" data-day="3" data-cats="グッズ Xいいね">
   <a class="cover" href="https://x.com/k_fjwr/status/2036072172114936094" target="_blank" rel="noopener">
     <img src="assets/img/xmenzai.jpg" alt="汎用免罪符" loading="lazy">
     <span class="day-badge d3">3日目</span>
@@ -1859,11 +1865,11 @@ footer{max-width:1200px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-
     <h3><a href="https://x.com/k_fjwr/status/2036072172114936094" target="_blank" rel="noopener">汎用免罪符</a></h3>
     <p class="by">免罪符屋 / @k_fjwr</p>
     <div class="meta"><span class="price">会場価格</span><span class="stock ">会場頒布</span></div>
-    <div class="cats"><span class="cat">グッズ</span> </div>
+    <div class="cats"><span class="cat">グッズ</span> <span class="cat">Xいいね</span> </div>
     <p class="note">使いたいところに書き込んで使える免罪符グッズ。日付は手書き。3日目 南1ホール a37a。ネタ系お土産。Xいいね発。</p>
   </div>
 </article>
-<article class="card" data-day="3" data-cats="評論">
+<article class="card" data-day="3" data-cats="評論 Xいいね">
   <a class="cover" href="https://x.com/naan_and_curry/status/2035667211472257517" target="_blank" rel="noopener">
     <img src="assets/img/xeibun.jpg" alt="英文法2" loading="lazy">
     <span class="day-badge d3">3日目</span>
@@ -1872,8 +1878,372 @@ footer{max-width:1200px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-
     <h3><a href="https://x.com/naan_and_curry/status/2035667211472257517" target="_blank" rel="noopener">英文法2</a></h3>
     <p class="by">（なあん） / @naan_and_curry</p>
     <div class="meta"><span class="price">通販あり</span><span class="stock ">メロブ通販</span></div>
-    <div class="cats"><span class="cat">評論</span> </div>
+    <div class="cats"><span class="cat">評論</span> <span class="cat">Xいいね</span> </div>
     <p class="note">英文法解説本の第2弾。会場で完売したためメロンブックス通販委託あり。技術書典でも売れた英文法シリーズ。Xいいね発。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="男の娘 女装 Xいいね">
+  <a class="cover" href="https://x.com/mon_penpen/status/2134256933926297719" target="_blank" rel="noopener">
+    <img src="assets/img/xanmitsu.jpg" alt="男の娘コンカフェ嬢ぴのちゃんのひめごと" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://x.com/mon_penpen/status/2134256933926297719" target="_blank" rel="noopener">男の娘コンカフェ嬢ぴのちゃんのひめごと</a></h3>
+    <p class="by">あんみつ亭 / @mon_penpen</p>
+    <div class="meta"><span class="price">500円</span><span class="stock ">会場頒布</span></div>
+    <div class="cats"><span class="cat">男の娘</span> <span class="cat">女装</span> <span class="cat">Xいいね</span> </div>
+    <p class="note">R18 B5/26P。現役男の娘コンカフェ嬢で裏垢配信者のぴのちゃんが客にバレる話。3日目 東2ナ-49a。限定セット(新刊+両面アクキー+ショッパーバッグ)1000円。本人売り子。 Xいいね/RT発。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="男の娘 女装 Xいいね">
+  <a class="cover" href="https://x.com/anr28hps/status/2135357655057088561" target="_blank" rel="noopener">
+    <img src="assets/img/xanr28.jpg" alt="女装メイドくんはお嬢様の言いなり" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://x.com/anr28hps/status/2135357655057088561" target="_blank" rel="noopener">女装メイドくんはお嬢様の言いなり</a></h3>
+    <p class="by">げるまにうむ / @anr28hps</p>
+    <div class="meta"><span class="price">600円</span><span class="stock ">会場頒布</span></div>
+    <div class="cats"><span class="cat">男の娘</span> <span class="cat">女装</span> <span class="cat">Xいいね</span> </div>
+    <p class="note">R18 B5/漫画31P。3日目 東ニ07a。委託「なんかめずかげでふせいそなやつ」チェキ付500円、fanbox支援者限定アンブレラマーカー(会場限定)、ぽまあねちゃんアクキー・ちべちゃんグッズ委託あり。 Xいいね/RT発。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="コスプレ 評論 Xいいね">
+  <a class="cover" href="https://x.com/dojinav_funclub/status/2137695391311380805" target="_blank" rel="noopener">
+    <img src="assets/img/xdojinav.jpg" alt="艦これ同人コスプレAV全作品カタログ（2026年下半期追加版）" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://x.com/dojinav_funclub/status/2137695391311380805" target="_blank" rel="noopener">艦これ同人コスプレAV全作品カタログ（2026年下半期追加版）</a></h3>
+    <p class="by">同人コスプレAV友の会 / @dojinav_funclub</p>
+    <div class="meta"><span class="price">会場価格</span><span class="stock ">会場頒布</span></div>
+    <div class="cats"><span class="cat">コスプレ</span> <span class="cat">評論</span> <span class="cat">Xいいね</span> </div>
+    <p class="note">存在確認できた艦これ同人コスプレAV約500作品のカタログ＋統計解析。C108発行版から43作品増の追補版。12/31 南E15a。 Xいいね/RT発。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="技術書 Xいいね">
+  <a class="cover" href="https://x.com/chikuwa328/status/2137582313659859100" target="_blank" rel="noopener">
+    <img src="assets/img/xposlab.jpg" alt="POS・CCT Lab. 頒布物" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://x.com/chikuwa328/status/2137582313659859100" target="_blank" rel="noopener">POS・CCT Lab. 頒布物</a></h3>
+    <p class="by">POS・CCT Lab. / @chikuwa328</p>
+    <div class="meta"><span class="price">会場価格</span><span class="stock ">会場頒布</span></div>
+    <div class="cats"><span class="cat">技術書</span> <span class="cat">Xいいね</span> </div>
+    <p class="note">3日目 東メ-30ab。POSレジ・自動釣銭機・キャッシュレス決済系サークル。J-Coin Pay（コミケマネー）関連。 Xいいね/RT発。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="評論 Xいいね">
+  <a class="cover" href="https://x.com/miya_to_hato/status/2135571116659708386" target="_blank" rel="noopener">
+    <img src="assets/img/xronbun.jpg" alt="意味不明論文合同学会 論文集（論文払い対象）" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://x.com/miya_to_hato/status/2135571116659708386" target="_blank" rel="noopener">意味不明論文合同学会 論文集（論文払い対象）</a></h3>
+    <p class="by">意味不明論文合同学会 / @miya_to_hato</p>
+    <div class="meta"><span class="price">論文交換可</span><span class="stock ">会場頒布</span></div>
+    <div class="cats"><span class="cat">評論</span> <span class="cat">Xいいね</span> </div>
+    <p class="note">3日目 南1 n24a。現金・電子決済に加え「論文払い」試験実施:自身の論文1部と論文集1冊を交換（先着10件、第1〜3回論文集から1冊）。学術論文・意味不明論文いずれも可。 Xいいね/RT発。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="評論 イベント Xいいね">
+  <a class="cover" href="https://x.com/Comike_Plus/status/2135601295738454066" target="_blank" rel="noopener">
+    <img src="assets/img/xmagedge.jpg" alt="MAG EDGE Vol.3" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://x.com/Comike_Plus/status/2135601295738454066" target="_blank" rel="noopener">MAG EDGE Vol.3</a></h3>
+    <p class="by">コミケプラス（コミックマーケット準備会） / @Comike_Plus</p>
+    <div class="meta"><span class="price">会場価格</span><span class="stock ">企業ブース</span></div>
+    <div class="cats"><span class="cat">評論</span> <span class="cat">イベント</span> <span class="cat">Xいいね</span> </div>
+    <p class="note">コミケ準備会のPR誌。3日目15:30よりブース掲出のB1ポスターを持参者に差し上げ（使用済み）。ブースは企業ブースエリア。 Xいいね/RT発。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="イベント Xいいね">
+  <a class="cover" href="https://x.com/DLsite_event/status/2137722844817867077" target="_blank" rel="noopener">
+    <img src="assets/img/xdlsite.jpg" alt="DLsite「ドスケベ案内所」ドスケベ認定証" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://x.com/DLsite_event/status/2137722844817867077" target="_blank" rel="noopener">DLsite「ドスケベ案内所」ドスケベ認定証</a></h3>
+    <p class="by">DLsite / @DLsite_event</p>
+    <div class="meta"><span class="price">無料</span><span class="stock ">企業ブース</span></div>
+    <div class="cats"><span class="cat">イベント</span> <span class="cat">Xいいね</span> </div>
+    <p class="note">西3ホール ブース1133。DLsiteのマイページを提示すると「ドスケベ認定証」贈呈。体験ブース無料。#全人類ドスケベ化計画 Xいいね/RT発。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="SM 過激 Xいいね">
+  <a class="cover" href="https://x.com/Achan_is_genius/status/2134601675185004954" target="_blank" rel="noopener">
+    <img src="assets/img/xachan.jpg" alt="症例レポートNo.11【要拘束】学生時代の羞恥から目覚めた、犯罪露出マゾ" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://x.com/Achan_is_genius/status/2134601675185004954" target="_blank" rel="noopener">症例レポートNo.11【要拘束】学生時代の羞恥から目覚めた、犯罪露出マゾ</a></h3>
+    <p class="by">（症例レポートシリーズ） / @Achan_is_genius</p>
+    <div class="meta"><span class="price">会場価格</span><span class="stock ">会場頒布</span></div>
+    <div class="cats"><span class="cat">SM</span> <span class="cat">過激</span> <span class="cat">Xいいね</span> </div>
+    <p class="note">性癖症例レポートシリーズ。初の「要拘束」対象者=犯罪露出マゾの症例。露出・羞恥系読み物。スペースはX投稿参照。 Xいいね/RT発。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="過激 Xいいね">
+  <a class="cover" href="https://x.com/aoimasami/status/2136036395747799084" target="_blank" rel="noopener">
+    <img src="assets/img/xaoima.jpg" alt="C109新刊 単発本" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://x.com/aoimasami/status/2136036395747799084" target="_blank" rel="noopener">C109新刊 単発本</a></h3>
+    <p class="by">あおいまさみ / @aoimasami</p>
+    <div class="meta"><span class="price">会場価格</span><span class="stock ">会場頒布</span></div>
+    <div class="cats"><span class="cat">過激</span> <span class="cat">Xいいね</span> </div>
+    <p class="note">当初「総集編」予定を変更して単発本を発行。書店委託なし（後日支援サイトで連載）。日程・スペースはX投稿参照。 Xいいね/RT発。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="グッズ Xいいね">
+  <a class="cover" href="https://x.com/873_873__/status/2137522420160618623" target="_blank" rel="noopener">
+    <img src="assets/img/x873.jpg" alt="学園アイドルマスター同人誌" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://x.com/873_873__/status/2137522420160618623" target="_blank" rel="noopener">学園アイドルマスター同人誌</a></h3>
+    <p class="by">（多通貨決済サークル） / @873_873__</p>
+    <div class="meta"><span class="price">会場価格</span><span class="stock ">会場頒布</span></div>
+    <div class="cats"><span class="cat">グッズ</span> <span class="cat">Xいいね</span> </div>
+    <p class="note">学マス同人誌を頒布。現金・電子決済のほか香港ドル等の外貨払いにも対応する異色サークル。スペースはX投稿参照。 Xいいね/RT発。</p>
+  </div>
+</article>
+<article class="card" data-day="2" data-cats="技術書 Xいいね">
+  <a class="cover" href="https://x.com/AS59105_Infra/status/2133814874463744000" target="_blank" rel="noopener">
+    <img src="assets/img/xas59105.jpg" alt="アマチュアAS 設計・運用ガイド" loading="lazy">
+    <span class="day-badge d2">2日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://x.com/AS59105_Infra/status/2133814874463744000" target="_blank" rel="noopener">アマチュアAS 設計・運用ガイド</a></h3>
+    <p class="by">Home NOC インフラ部 / @AS59105_Infra</p>
+    <div class="meta"><span class="price">会場価格</span><span class="stock ">会場頒布</span></div>
+    <div class="cats"><span class="cat">技術書</span> <span class="cat">Xいいね</span> </div>
+    <p class="note">B5判・全232ページの大著。個人でAS番号を取ってBGP運用する話。既刊「AS59105を支える技術」も頒布。2日目 東7 U-40b。新刊は後日BOOTH通販。 Xいいね/RT発。</p>
+  </div>
+</article>
+<article class="card" data-day="2" data-cats="技術書 Xいいね">
+  <a class="cover" href="https://x.com/moons_dev/status/2137700878916432144" target="_blank" rel="noopener">
+    <img src="assets/img/xmoons.jpg" alt="Nix・Minecraft・MoQなど技術同人誌" loading="lazy">
+    <span class="day-badge d2">2日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://x.com/moons_dev/status/2137700878916432144" target="_blank" rel="noopener">Nix・Minecraft・MoQなど技術同人誌</a></h3>
+    <p class="by">moons_dev / @moons_dev</p>
+    <div class="meta"><span class="price">会場価格</span><span class="stock ">会場頒布</span></div>
+    <div class="cats"><span class="cat">技術書</span> <span class="cat">Xいいね</span> </div>
+    <p class="note">2日目 東7 U43b。Nix/Minecraft/MoQなどの技術同人誌。 Xいいね/RT発。</p>
+  </div>
+</article>
+<article class="card" data-day="2" data-cats="技術書 Xいいね">
+  <a class="cover" href="https://x.com/mina_im_tw/status/2137530523451056514" target="_blank" rel="noopener">
+    <img src="assets/img/xvmug.jpg" alt="誤家庭本・HowTo本" loading="lazy">
+    <span class="day-badge d2">2日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://x.com/mina_im_tw/status/2137530523451056514" target="_blank" rel="noopener">誤家庭本・HowTo本</a></h3>
+    <p class="by">JapanVMUG 逸版部会 / @mina_im_tw</p>
+    <div class="meta"><span class="price">会場価格</span><span class="stock ">会場頒布</span></div>
+    <div class="cats"><span class="cat">技術書</span> <span class="cat">Xいいね</span> </div>
+    <p class="note">2日目 東7 V11a。VMUGコミュニティの技術同人誌。「誤家庭」（家庭内インフラの迷走ネタ）シリーズ。 Xいいね/RT発。</p>
+  </div>
+</article>
+<article class="card" data-day="2" data-cats="技術書 グッズ Xいいね">
+  <a class="cover" href="https://x.com/kunichiko/status/2137528675470066134" target="_blank" rel="noopener">
+    <img src="assets/img/xkunichiko.jpg" alt="RetroCast X本体＋レトロPC映像信号解説" loading="lazy">
+    <span class="day-badge d2">2日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://x.com/kunichiko/status/2137528675470066134" target="_blank" rel="noopener">RetroCast X本体＋レトロPC映像信号解説</a></h3>
+    <p class="by">くにちこの小物 / @kunichiko</p>
+    <div class="meta"><span class="price">25000円/1500円</span><span class="stock ">会場頒布</span></div>
+    <div class="cats"><span class="cat">技術書</span> <span class="cat">グッズ</span> <span class="cat">Xいいね</span> </div>
+    <p class="note">2日目 東7 W47a。RetroCast X(V1.0) 25000円:レトロPC・ゲーム機の映像(RGB21ピン/コンポジット/S端子/コンポーネント/デジタルRGB)をLAN経由でPC/Macへ。本体購入でC109新刊プレゼント。新刊「RetroCast Xで学ぶレトロPC映像信号解説」B5/100P 1500円。既刊「拡張ボードを挿すとなぜ機能が増えるのか」1500円。V1.1はBOOTH予定。 Xいいね/RT発。</p>
+  </div>
+</article>
+<article class="card" data-day="2" data-cats="技術書 Xいいね">
+  <a class="cover" href="https://x.com/tnk_make/status/2137469719410266324" target="_blank" rel="noopener">
+    <img src="assets/img/xtnkm.jpg" alt="森久保乃々とはじめる論理回路基礎" loading="lazy">
+    <span class="day-badge d2">2日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://x.com/tnk_make/status/2137469719410266324" target="_blank" rel="noopener">森久保乃々とはじめる論理回路基礎</a></h3>
+    <p class="by">森の兄貴たち / @tnk_make</p>
+    <div class="meta"><span class="price">会場価格</span><span class="stock ">会場頒布</span></div>
+    <div class="cats"><span class="cat">技術書</span> <span class="cat">Xいいね</span> </div>
+    <p class="note">デレマス・森久保乃々と学ぶ論理回路入門本。2日目 東U-37b。既刊もあり。 Xいいね/RT発。</p>
+  </div>
+</article>
+<article class="card" data-day="2" data-cats="技術書 Xいいね">
+  <a class="cover" href="https://x.com/linaria_blos/status/2134604727082217521" target="_blank" rel="noopener">
+    <img src="assets/img/xlinaria.jpg" alt="月見ヤチヨと備えるパスワードの漏洩" loading="lazy">
+    <span class="day-badge d2">2日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://x.com/linaria_blos/status/2134604727082217521" target="_blank" rel="noopener">月見ヤチヨと備えるパスワードの漏洩</a></h3>
+    <p class="by">山小屋データセンター / @linaria_blos</p>
+    <div class="meta"><span class="price">会場価格</span><span class="stock ">会場頒布</span></div>
+    <div class="cats"><span class="cat">技術書</span> <span class="cat">Xいいね</span> </div>
+    <p class="note">パスワード認証を安全に作るセオリー本（ハッシュ化〜セキュア実装）。2日目 東1 エ-17a。告知シリーズ(1/7〜)で既刊・新刊複数あり。 Xいいね/RT発。</p>
+  </div>
+</article>
+<article class="card" data-day="2" data-cats="コスプレ Xいいね">
+  <a class="cover" href="https://x.com/27poyell/status/2137537334392549818" target="_blank" rel="noopener">
+    <img src="assets/img/xtsunarin.jpg" alt="コスプレROM新刊ぜんぶSET" loading="lazy">
+    <span class="day-badge d2">2日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://x.com/27poyell/status/2137537334392549818" target="_blank" rel="noopener">コスプレROM新刊ぜんぶSET</a></h3>
+    <p class="by">つなりん開発チーム / @27poyell</p>
+    <div class="meta"><span class="price">20000円</span><span class="stock ">会場頒布</span></div>
+    <div class="cats"><span class="cat">コスプレ</span> <span class="cat">Xいいね</span> </div>
+    <p class="note">12/30 西1め-57ab。全8点セット:写真集「Eyes on Me Only」5000円、個撮記録ROM4000円×3種、アクスタ5種、卓上カレンダー2000円、缶バッチ、歴代アクスタ+アクキー、ショップ袋。R18コスプレROM系。 Xいいね/RT発。</p>
+  </div>
+</article>
+<article class="card" data-day="2" data-cats="技術書 Xいいね">
+  <a class="cover" href="https://x.com/penguin2716/status/2137837849948852320" target="_blank" rel="noopener">
+    <img src="assets/img/xmicrovm.jpg" alt="AIコーディングエージェントはMicroVMに隔離することにしました" loading="lazy">
+    <span class="day-badge d2">2日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://x.com/penguin2716/status/2137837849948852320" target="_blank" rel="noopener">AIコーディングエージェントはMicroVMに隔離することにしました</a></h3>
+    <p class="by">ぺんぎんさん / @penguin2716</p>
+    <div class="meta"><span class="price">会場価格</span><span class="stock ">会場頒布</span></div>
+    <div class="cats"><span class="cat">技術書</span> <span class="cat">Xいいね</span> </div>
+    <p class="note">AIコーディングエージェントをMicroVM(Firecracker等)で隔離・サンドボックス化する本。bubblewrap/Docker/VMのレイヤ解説。Kernel/VM探検隊連載者。スペースはX投稿参照。 Xいいね/RT発。</p>
+  </div>
+</article>
+<article class="card" data-day="2" data-cats="技術書 Xいいね">
+  <a class="cover" href="https://x.com/eggwhite855/status/2137524385162428870" target="_blank" rel="noopener">
+    <img src="assets/img/xpokago.jpg" alt="郁田はるきと学ぶAIエージェント" loading="lazy">
+    <span class="day-badge d2">2日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://x.com/eggwhite855/status/2137524385162428870" target="_blank" rel="noopener">郁田はるきと学ぶAIエージェント</a></h3>
+    <p class="by">ほーかご亭 / @eggwhite855</p>
+    <div class="meta"><span class="price">会場価格</span><span class="stock ">会場頒布</span></div>
+    <div class="cats"><span class="cat">技術書</span> <span class="cat">Xいいね</span> </div>
+    <p class="note">学マス郁田はるきシリーズの技術書。新刊3冊予定（1冊目「LLMのしくみ」、3冊目「AIエージェント」：プロンプトエンジニアリング〜推論・行動・ツール実行）。スペースはX投稿参照。 Xいいね/RT発。</p>
+  </div>
+</article>
+<article class="card" data-day="2" data-cats="グッズ Xいいね">
+  <a class="cover" href="https://x.com/tibasa9/status/2135671410454609989" target="_blank" rel="noopener">
+    <img src="assets/img/xtibasa.jpg" alt="猫耳みくるちゃん色紙" loading="lazy">
+    <span class="day-badge d2">2日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://x.com/tibasa9/status/2135671410454609989" target="_blank" rel="noopener">猫耳みくるちゃん色紙</a></h3>
+    <p class="by">ちばさ / @tibasa9</p>
+    <div class="meta"><span class="price">会場価格</span><span class="stock ">会場頒布</span></div>
+    <div class="cats"><span class="cat">グッズ</span> <span class="cat">Xいいね</span> </div>
+    <p class="note">涼宮ハルヒ・朝比奈みくるの猫耳サイン色紙（C109 12/30用）。2日目頒布。 Xいいね/RT発。</p>
+  </div>
+</article>
+<article class="card" data-day="2" data-cats="グッズ Xいいね">
+  <a class="cover" href="https://x.com/sis_shaker/status/2137844712673509759" target="_blank" rel="noopener">
+    <img src="assets/img/xration.jpg" alt="コミケ売り子用レーション" loading="lazy">
+    <span class="day-badge d2">2日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://x.com/sis_shaker/status/2137844712673509759" target="_blank" rel="noopener">コミケ売り子用レーション</a></h3>
+    <p class="by">（食品衛生責任者） / @sis_shaker</p>
+    <div class="meta"><span class="price">会場価格</span><span class="stock ">会場頒布</span></div>
+    <div class="cats"><span class="cat">グッズ</span> <span class="cat">Xいいね</span> </div>
+    <p class="note">食品衛生責任者が用意した最低限レーションセット(アミノバイタル・煉羊羹・味噌・梅ぼし純等)。スペースはX投稿参照。 Xいいね/RT発。</p>
+  </div>
+</article>
+<article class="card" data-day="2" data-cats="評論 女装 Xいいね">
+  <a class="cover" href="https://x.com/meidaigyaruge/status/2137496284387041668" target="_blank" rel="noopener">
+    <img src="assets/img/xmeidai.jpg" alt="エロゲ評論「エロゲの女装主人公」収録号" loading="lazy">
+    <span class="day-badge d2">2日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://x.com/meidaigyaruge/status/2137496284387041668" target="_blank" rel="noopener">エロゲ評論「エロゲの女装主人公」収録号</a></h3>
+    <p class="by">明大ギャルゲー同好会 / @meidaigyaruge</p>
+    <div class="meta"><span class="price">会場価格</span><span class="stock ">会場頒布</span></div>
+    <div class="cats"><span class="cat">評論</span> <span class="cat">女装</span> <span class="cat">Xいいね</span> </div>
+    <p class="note">女装主人公の二面性（他者から女性と見られる自分/男性としての自己認識）を論じる評論。つり乙・オトメ＊ドメイン等。スペースはX投稿参照。 Xいいね/RT発。</p>
+  </div>
+</article>
+<article class="card" data-day="1" data-cats="技術書 Xいいね">
+  <a class="cover" href="https://x.com/Makiato38/status/2133238331265925215" target="_blank" rel="noopener">
+    <img src="assets/img/xmakiato.jpg" alt="ことねとデータベースを学ぶ本" loading="lazy">
+    <span class="day-badge d1">1日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://x.com/Makiato38/status/2133238331265925215" target="_blank" rel="noopener">ことねとデータベースを学ぶ本</a></h3>
+    <p class="by">Makiato / @Makiato38</p>
+    <div class="meta"><span class="price">会場価格</span><span class="stock ">会場頒布</span></div>
+    <div class="cats"><span class="cat">技術書</span> <span class="cat">Xいいね</span> </div>
+    <p class="note">学マス・花海ことねと学ぶDB入門。1日目 西2 け-32b。現金・キャッシュレス・UO払い対応。 Xいいね/RT発。</p>
+  </div>
+</article>
+<article class="card" data-day="1" data-cats="技術書 Xいいね">
+  <a class="cover" href="https://x.com/tech_shohei/status/2137468367862960543" target="_blank" rel="noopener">
+    <img src="assets/img/xshohei.jpg" alt="篠澤広とロボコンで世界を目指す本" loading="lazy">
+    <span class="day-badge d1">1日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://x.com/tech_shohei/status/2137468367862960543" target="_blank" rel="noopener">篠澤広とロボコンで世界を目指す本</a></h3>
+    <p class="by">tech_shohei / @tech_shohei</p>
+    <div class="meta"><span class="price">会場価格</span><span class="stock ">会場頒布</span></div>
+    <div class="cats"><span class="cat">技術書</span> <span class="cat">Xいいね</span> </div>
+    <p class="note">学マス篠澤広とロボコン。1日目 西2 し23a。 Xいいね/RT発。</p>
+  </div>
+</article>
+<article class="card" data-day="1" data-cats="技術書 Xいいね">
+  <a class="cover" href="https://x.com/argo_dev_/status/2135707993673232875" target="_blank" rel="noopener">
+    <img src="assets/img/xneru.jpg" alt="「視」篠澤広と作るVLM講座" loading="lazy">
+    <span class="day-badge d1">1日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://x.com/argo_dev_/status/2135707993673232875" target="_blank" rel="noopener">「視」篠澤広と作るVLM講座</a></h3>
+    <p class="by">NeRU関数 / @argo_dev_</p>
+    <div class="meta"><span class="price">会場価格</span><span class="stock ">会場頒布</span></div>
+    <div class="cats"><span class="cat">技術書</span> <span class="cat">Xいいね</span> </div>
+    <p class="note">自作LLMに篠澤広の写真を見せるVLM講座。1日目 西2 し26b／2日目 東7 U37a（両日出展）。 Xいいね/RT発。</p>
+  </div>
+</article>
+<article class="card" data-day="1" data-cats="イベント Xいいね">
+  <a class="cover" href="https://x.com/MMR_r_Ekoda/status/2137720944676483114" target="_blank" rel="noopener">
+    <img src="assets/img/xmmr.jpg" alt="D.U.C SHOP 同人受け渡しセンター" loading="lazy">
+    <span class="day-badge d1">1日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://x.com/MMR_r_Ekoda/status/2137720944676483114" target="_blank" rel="noopener">D.U.C SHOP 同人受け渡しセンター</a></h3>
+    <p class="by">真鶴電子 / @MMR_r_Ekoda</p>
+    <div class="meta"><span class="price">会場価格</span><span class="stock ">会場頒布</span></div>
+    <div class="cats"><span class="cat">イベント</span> <span class="cat">Xいいね</span> </div>
+    <p class="note">1日目 東3ミ-24ab。パチスロ実機・レジ・旧型ゲーム機を設置した「同人受け渡しセンター」ブース。新刊「モモイのジャグラー大作戦」等（ブルアカ）。三店方式。 Xいいね/RT発。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="音声 Xいいね">
+  <a class="cover" href="https://x.com/yukkuritouho33/status/2134959134328164417" target="_blank" rel="noopener">
+    <img src="assets/img/xyukkuri.jpg" alt="東方射精サポ「9分で即ヌキ」（霊夢・早苗・咲夜・妖夢）" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://x.com/yukkuritouho33/status/2134959134328164417" target="_blank" rel="noopener">東方射精サポ「9分で即ヌキ」（霊夢・早苗・咲夜・妖夢）</a></h3>
+    <p class="by">ゆっくり東方 / @yukkuritouho33</p>
+    <div class="meta"><span class="price">DLsite</span><span class="stock ">DLsite配信</span></div>
+    <div class="cats"><span class="cat">音声</span> <span class="cat">Xいいね</span> </div>
+    <p class="note">東方人間組4人による短時間射精サポート音声。ムラつきからフィニッシュまで9分。DLsite maniax配信。 Xいいね/RT発。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="音声 SM Xいいね">
+  <a class="cover" href="https://x.com/joi_studio/status/2137471241468756102" target="_blank" rel="noopener">
+    <img src="assets/img/xjoist.jpg" alt="射精は我慢♡意地悪なサキュバスの寸止めオナニーサポート" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://x.com/joi_studio/status/2137471241468756102" target="_blank" rel="noopener">射精は我慢♡意地悪なサキュバスの寸止めオナニーサポート</a></h3>
+    <p class="by">joi_studio / @joi_studio</p>
+    <div class="meta"><span class="price">DLsite</span><span class="stock ">2027/1/22発売予定</span></div>
+    <div class="cats"><span class="cat">音声</span> <span class="cat">SM</span> <span class="cat">Xいいね</span> </div>
+    <p class="note">寸止めオナサポ音声。CV:百々牙こよい。DLsite予告ランキングTOP100入り。サークル初の音声作品。 Xいいね/RT発。</p>
   </div>
 </article>
 </div>
