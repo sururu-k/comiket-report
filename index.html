@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C109 購入カタログ - 2日目/3日目</title>
+<style>
+:root{--bg:#14141a;--panel:#1d1d26;--ink:#e8e6f0;--sub:#9a97ad;--acc:#c86bff;--acc2:#5ec8f8;--line:#2c2c3a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;line-height:1.6}
+header{padding:28px 20px 8px;max-width:1200px;margin:0 auto}
+h1{font-size:1.5rem;margin:0 0 4px}
+.sub{color:var(--sub);font-size:.85rem}
+.controls{position:sticky;top:0;background:rgba(20,20,26,.92);backdrop-filter:blur(8px);padding:12px 20px;border-bottom:1px solid var(--line);z-index:10}
+.controls .inner{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.85rem;cursor:pointer}
+button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+#count{color:var(--sub);font-size:.8rem;margin-left:auto}
+.grid{max-width:1200px;margin:18px auto;padding:0 20px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.cover{position:relative;display:block;background:#000}
+.cover img{width:100%;aspect-ratio:800/1188;object-fit:cover;display:block}
+.day-badge{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.7);padding:2px 10px;border-radius:999px;font-size:.72rem;font-weight:700}
+.day-badge.d2{color:var(--acc2)}.day-badge.d3{color:var(--acc)}
+.body{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.body h3{font-size:.92rem;margin:0;line-height:1.4}
+.body h3 a{color:var(--ink);text-decoration:none}
+.body h3 a:hover{color:var(--acc)}
+.by{font-size:.78rem;color:var(--sub);margin:0}
+.meta{display:flex;gap:10px;align-items:center;font-size:.82rem}
+.price{font-weight:700;color:var(--acc2)}
+.stock{font-size:.72rem;padding:1px 8px;border-radius:999px;border:1px solid var(--line)}
+.stock.ok{color:#7ee2a8;border-color:#2f5d43}
+.stock.low{color:#ffb36b;border-color:#6b4a2f}
+.cats{display:flex;flex-wrap:wrap;gap:4px}
+.cat{font-size:.68rem;background:#26263a;color:#b9b6d6;padding:1px 8px;border-radius:999px}
+.note{font-size:.76rem;color:var(--sub);margin:0;flex:1}
+a{color:var(--acc2)}
+footer{max-width:1200px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-size:.75rem}
+</style>
+</head>
+<body>
+<header>
+<h1>C109 購入カタログ（2日目・3日目）</h1>
+<div class="sub">コミックマーケット109（2026/12/29–31）・とらのあな通販取り扱い作品から選定。成年向け同人誌。18歳未満閲覧禁止。</div>
+</header>
+<div class="controls"><div class="inner">
+<button data-f="all" class="on">すべて</button>
+<button data-f="2">2日目</button>
+<button data-f="3">3日目</button>
+<span style="width:12px"></span>
+<button data-c="男の娘">男の娘</button>
+<button data-c="ふたなり">ふたなり</button>
+<button data-c="メス堕ち">メス堕ち</button>
+<button data-c="女装">女装</button>
+<button data-c="性転換">性転換/TSF</button>
+<button data-c="ショタ">ショタ/男性受け</button>
+<button data-c="SM">SM・羞恥・露出</button>
+<button data-c="調教">調教・催眠</button>
+<button data-c="コスプレ">コスプレ</button>
+<button data-c="グッズ">グッズ</button>
+<span id="count"></span>
+</div></div>
+<div class="grid">
+
+<article class="card" data-day="2" data-cats="男の娘 調教・責め">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031359682/" target="_blank" rel="noopener">
+    <img src="assets/img/040031359682.jpg" alt="異世界オトコノコ行きずり貞操喪失 小柄巫女の淫靡な裾の中" loading="lazy">
+    <span class="day-badge d2">2日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031359682/" target="_blank" rel="noopener">異世界オトコノコ行きずり貞操喪失 小柄巫女の淫靡な裾の中</a></h3>
+    <p class="by">新生フロンティア(新生ロリショタ) / shuffle</p>
+    <div class="meta"><span class="price">1,257円</span><span class="stock ok">○：予約受付中</span></div>
+    <div class="cats"><span class="cat">男の娘</span> <span class="cat">調教・責め</span></div>
+    <p class="note">オトコノコしかいない異世界に転がり込んだ日本人。男の娘巫女の間違った知識につけ込む『一宿一犯』の行きずりメス調教もの。</p>
+  </div>
+</article>
+<article class="card" data-day="2" data-cats="SM 緊縛・羞恥">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031359488/" target="_blank" rel="noopener">
+    <img src="assets/img/040031359488.jpg" alt="少女の危ない縄健診" loading="lazy">
+    <span class="day-badge d2">2日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031359488/" target="_blank" rel="noopener">少女の危ない縄健診</a></h3>
+    <p class="by">RPGカンパニー2 / 墓地浦一人</p>
+    <div class="meta"><span class="price">990円</span><span class="stock ok">○：予約受付中</span></div>
+    <div class="cats"><span class="cat">SM</span> <span class="cat">緊縛・羞恥</span></div>
+    <p class="note">健康診断の膣圧測定から始まる恥ずかしい検査。後ろ手に緊縛されて追い詰められるメガネ美少女。</p>
+  </div>
+</article>
+<article class="card" data-day="2" data-cats="SM マゾ・拘束">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031359697/" target="_blank" rel="noopener">
+    <img src="assets/img/040031359697.jpg" alt="いいこいいこしてあげる！" loading="lazy">
+    <span class="day-badge d2">2日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031359697/" target="_blank" rel="noopener">いいこいいこしてあげる！</a></h3>
+    <p class="by">腫々物産展 / はれものﾀﾝ</p>
+    <div class="meta"><span class="price">787円</span><span class="stock ok">○：予約受付中</span></div>
+    <div class="cats"><span class="cat">SM</span> <span class="cat">マゾ・拘束</span></div>
+    <p class="note">弟に赤ちゃんプレイを仕掛けて返り討ちにされる姉。拘束・玩具責め・放置・おもらし・スパンキング。マゾ属性の強い作風。</p>
+  </div>
+</article>
+<article class="card" data-day="2" data-cats="男性キャラ グッズ">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031354690/" target="_blank" rel="noopener">
+    <img src="assets/img/040031354690.jpg" alt="柊かがみ・つかさ・B3タペストリー" loading="lazy">
+    <span class="day-badge d2">2日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031354690/" target="_blank" rel="noopener">柊かがみ・つかさ・B3タペストリー</a></h3>
+    <p class="by"> / 蛍 伊織</p>
+    <div class="meta"><span class="price">1,700円</span><span class="stock ok">○：予約受付中</span></div>
+    <div class="cats"><span class="cat">男性キャラ</span> <span class="cat">グッズ</span></div>
+    <p class="note">らき☆すた柊かがみ・つかさが調教されるのを待つ姿のB3タペストリー。男性キャラ受けのグッズ。</p>
+  </div>
+</article>
+<article class="card" data-day="2" data-cats="コスプレ 写真集">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031355427/" target="_blank" rel="noopener">
+    <img src="assets/img/040031355427.jpg" alt="競泳水着伝説名器解説図録　SuperSwimSuit14　asics白アシ×皆月なる" loading="lazy">
+    <span class="day-badge d2">2日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031355427/" target="_blank" rel="noopener">競泳水着伝説名器解説図録　SuperSwimSuit14　asics白アシ×皆月なる</a></h3>
+    <p class="by">カツオ私設ギャラリー / カツオ</p>
+    <div class="meta"><span class="price">2,750円</span><span class="stock low">△：在庫残りわずか</span></div>
+    <div class="cats"><span class="cat">コスプレ</span> <span class="cat">写真集</span></div>
+    <p class="note">asics特注色の透ける競泳水着をテーマにした写真解説図録。コスプレ・フェチ写真系。</p>
+  </div>
+</article>
+<article class="card" data-day="2" data-cats="コスプレ">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031353344/" target="_blank" rel="noopener">
+    <img src="assets/img/040031353344.jpg" alt="ガルパンキャラみんなで遊戯王コスプレ他校編1" loading="lazy">
+    <span class="day-badge d2">2日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031353344/" target="_blank" rel="noopener">ガルパンキャラみんなで遊戯王コスプレ他校編1</a></h3>
+    <p class="by">みのむし屋 / おーたみのる</p>
+    <div class="meta"><span class="price">660円</span><span class="stock low">△：予約残りわずか</span></div>
+    <div class="cats"><span class="cat">コスプレ</span></div>
+    <p class="note">ガルパンキャラが遊戯王キャラにコスプレする写真企画の漫画化。他校編1。</p>
+  </div>
+</article>
+<article class="card" data-day="2" data-cats="コスプレ">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031353342/" target="_blank" rel="noopener">
+    <img src="assets/img/040031353342.jpg" alt="ガルパンキャラ誰が1番体操服が似合うか大会2" loading="lazy">
+    <span class="day-badge d2">2日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031353342/" target="_blank" rel="noopener">ガルパンキャラ誰が1番体操服が似合うか大会2</a></h3>
+    <p class="by">みのむし屋 / おーたみのる</p>
+    <div class="meta"><span class="price">660円</span><span class="stock low">△：予約残りわずか</span></div>
+    <div class="cats"><span class="cat">コスプレ</span></div>
+    <p class="note">ガルパンキャラ体操服コスプレ人気投票企画の漫画第2巻。</p>
+  </div>
+</article>
+<article class="card" data-day="2" data-cats="メス堕ち ふたなり系">
+  <a class="cover" href="https://ec.toranoana.jp/joshi_r/ec/item/040031359893/" target="_blank" rel="noopener">
+    <img src="assets/img/040031359893.jpg" alt="個性のせい！！！No.2ヒーローのメス堕ち" loading="lazy">
+    <span class="day-badge d2">2日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/joshi_r/ec/item/040031359893/" target="_blank" rel="noopener">個性のせい！！！No.2ヒーローのメス堕ち</a></h3>
+    <p class="by">星恋カメラ</p>
+    <div class="meta"><span class="price">787円</span><span class="stock ok">○：予約受付中</span></div>
+    <div class="cats"><span class="cat">メス堕ち</span> <span class="cat">ふたなり系</span></div>
+    <p class="note">ヒロアカ No.2ヒーローのメス堕ちもの（女性向け成年向け）。</p>
+  </div>
+</article>
+<article class="card" data-day="2" data-cats="調教 男性受け系">
+  <a class="cover" href="https://ec.toranoana.jp/joshi_r/ec/item/040031353171/" target="_blank" rel="noopener">
+    <img src="assets/img/040031353171.jpg" alt="執事君は調教されたい総集編" loading="lazy">
+    <span class="day-badge d2">2日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/joshi_r/ec/item/040031353171/" target="_blank" rel="noopener">執事君は調教されたい総集編</a></h3>
+    <p class="by">HONEY QP</p>
+    <div class="meta"><span class="price">2,090円</span><span class="stock low">△：在庫残りわずか</span></div>
+    <div class="cats"><span class="cat">調教</span> <span class="cat">男性受け系</span></div>
+    <p class="note">『執事君は調教されたい』総集編。執事（男性）が調教されるBL/男性受け系。</p>
+  </div>
+</article>
+<article class="card" data-day="2" data-cats="ショタ 男性">
+  <a class="cover" href="https://ec.toranoana.jp/joshi_r/ec/item/040031353507/" target="_blank" rel="noopener">
+    <img src="assets/img/040031353507.jpg" alt="＃裏アカ男子　莉稀斗ハメ撮り編" loading="lazy">
+    <span class="day-badge d2">2日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/joshi_r/ec/item/040031353507/" target="_blank" rel="noopener">＃裏アカ男子　莉稀斗ハメ撮り編</a></h3>
+    <p class="by">Ｐｆａｃｔｏｒｙ</p>
+    <div class="meta"><span class="price">1,395円</span><span class="stock ok">○：予約受付中</span></div>
+    <div class="cats"><span class="cat">ショタ</span> <span class="cat">男性</span></div>
+    <p class="note">『#裏アカ男子 莉稀斗ハメ撮り編』。男性（ショタ）受けのハメ撮りもの。</p>
+  </div>
+</article>
+<article class="card" data-day="2" data-cats="ショタ 羞恥">
+  <a class="cover" href="https://ec.toranoana.jp/joshi_r/ec/item/040031359340/" target="_blank" rel="noopener">
+    <img src="assets/img/040031359340.jpg" alt="激ヤバ健診モニター～羞恥限界！恥ずかしすぎる特別検査～ 前編" loading="lazy">
+    <span class="day-badge d2">2日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/joshi_r/ec/item/040031359340/" target="_blank" rel="noopener">激ヤバ健診モニター～羞恥限界！恥ずかしすぎる特別検査～ 前編</a></h3>
+    <p class="by">ほちどんまい</p>
+    <div class="meta"><span class="price">880円</span><span class="stock ok">○：予約受付中</span></div>
+    <div class="cats"><span class="cat">ショタ</span> <span class="cat">羞恥</span></div>
+    <p class="note">『激ヤバ健診モニター～羞恥限界！恥ずかしすぎる特別検査～』前編。ショタの羞恥系健診もの。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="ふたなり ふたなり×ふたなり">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031359935/" target="_blank" rel="noopener">
+    <img src="assets/img/040031359935.jpg" alt="ふたなりの日々" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031359935/" target="_blank" rel="noopener">ふたなりの日々</a></h3>
+    <p class="by">蒟蒻鍋 / magifuro蒟蒻</p>
+    <div class="meta"><span class="price">550円</span><span class="stock ok">○：予約受付中</span></div>
+    <div class="cats"><span class="cat">ふたなり</span> <span class="cat">ふたなり×ふたなり</span></div>
+    <p class="note">オナニーが苦手なふたなり娘が射精を手伝ってもらう話。ふたなり×ふたなり、黒髪の娘が受け。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="ふたなり 狐">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031358818/" target="_blank" rel="noopener">
+    <img src="assets/img/040031358818.jpg" alt="霊狐淫祀　ふたなり現場主任、ドスケベ狐巫女の主となる中巻" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031358818/" target="_blank" rel="noopener">霊狐淫祀　ふたなり現場主任、ドスケベ狐巫女の主となる中巻</a></h3>
+    <p class="by">サンゲリ屋 / 左利き</p>
+    <div class="meta"><span class="price">880円</span><span class="stock ok">○：在庫あり</span></div>
+    <div class="cats"><span class="cat">ふたなり</span> <span class="cat">狐</span></div>
+    <p class="note">霊狐淫祀シリーズ中巻。ふたなり現場主任とドスケベ狐巫女の主従もの。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="メス堕ち ふたなり ショタ">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031359819/" target="_blank" rel="noopener">
+    <img src="assets/img/040031359819.jpg" alt="犠牲の羊はメス堕ち調教されても夢を見るか？" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031359819/" target="_blank" rel="noopener">犠牲の羊はメス堕ち調教されても夢を見るか？</a></h3>
+    <p class="by">trick / 東トウ</p>
+    <div class="meta"><span class="price">1,210円</span><span class="stock low">△：予約残りわずか</span></div>
+    <div class="cats"><span class="cat">メス堕ち</span> <span class="cat">ふたなり</span> <span class="cat">ショタ</span></div>
+    <p class="note">モブおじさんたちにユーマとマコトがメス堕ちさせられる話。ショタ×メス堕ち調教。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="ふたなり 男の娘">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031359774/" target="_blank" rel="noopener">
+    <img src="assets/img/040031359774.jpg" alt="ふたなり女子寮管理人の島風くん" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031359774/" target="_blank" rel="noopener">ふたなり女子寮管理人の島風くん</a></h3>
+    <p class="by">まりあな海溝企画 / みかみ北都</p>
+    <div class="meta"><span class="price">660円</span><span class="stock low">△：予約残りわずか</span></div>
+    <div class="cats"><span class="cat">ふたなり</span> <span class="cat">男の娘</span></div>
+    <p class="note">ふたなり専用女子寮の管理人・島風くんの日常。男の娘かつ尻穴肉便器確定の過激作。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="ふたなり コメディ">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031359123/" target="_blank" rel="noopener">
+    <img src="assets/img/040031359123.jpg" alt="魔界の大人のおもちゃ開発部～ふたなりで目指せ売上1位～第2話" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031359123/" target="_blank" rel="noopener">魔界の大人のおもちゃ開発部～ふたなりで目指せ売上1位～第2話</a></h3>
+    <p class="by">こすこ帝国 / 世良</p>
+    <div class="meta"><span class="price">770円</span><span class="stock ok">○：予約受付中</span></div>
+    <div class="cats"><span class="cat">ふたなり</span> <span class="cat">コメディ</span></div>
+    <p class="note">魔界のおもちゃ開発部がふたなりで売上1位を目指す第2話。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="ふたなり アイマス">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031359312/" target="_blank" rel="noopener">
+    <img src="assets/img/040031359312.jpg" alt="ふたなり雫 vs シンデレラガールズ" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031359312/" target="_blank" rel="noopener">ふたなり雫 vs シンデレラガールズ</a></h3>
+    <p class="by">prettydolls / あらきひろあき</p>
+    <div class="meta"><span class="price">550円</span><span class="stock ok">○：予約受付中</span></div>
+    <div class="cats"><span class="cat">ふたなり</span> <span class="cat">アイマス</span></div>
+    <p class="note">ふたなり雫 vs シンデレラガールズのコラボもの。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="ふたなり ギャグ">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031359198/" target="_blank" rel="noopener">
+    <img src="assets/img/040031359198.jpg" alt="隣のふたなり淫魔ヤアラさんとのドキドキ注精性活" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031359198/" target="_blank" rel="noopener">隣のふたなり淫魔ヤアラさんとのドキドキ注精性活</a></h3>
+    <p class="by">Futamare / あきあまれ</p>
+    <div class="meta"><span class="price">770円</span><span class="stock ok">○：予約受付中</span></div>
+    <div class="cats"><span class="cat">ふたなり</span> <span class="cat">ギャグ</span></div>
+    <p class="note">隣のふたなり淫魔ヤアラさんとのドキドキ注精性活。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="ふたなり 男の娘">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031358787/" target="_blank" rel="noopener">
+    <img src="assets/img/040031358787.jpg" alt="ふたなり×男の娘 冒険者達の性事情 -ふたなり馬チンのダリアと男の娘エルフのルルゥ-" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031358787/" target="_blank" rel="noopener">ふたなり×男の娘 冒険者達の性事情 -ふたなり馬チンのダリアと男の娘エルフのルルゥ-</a></h3>
+    <p class="by">そろのさん家 / sorono</p>
+    <div class="meta"><span class="price">1,100円</span><span class="stock ok">○：予約受付中</span></div>
+    <div class="cats"><span class="cat">ふたなり</span> <span class="cat">男の娘</span></div>
+    <p class="note">ふたなり馬チンのダリア×男の娘エルフのルルゥ。両方の属性を同時に楽しめる一本。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="ふたなり 放尿">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031354397/" target="_blank" rel="noopener">
+    <img src="assets/img/040031354397.jpg" alt="ふたなりみたらいクンはケツアナにくどれい！" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031354397/" target="_blank" rel="noopener">ふたなりみたらいクンはケツアナにくどれい！</a></h3>
+    <p class="by">例の所 / 黒荒馬双海</p>
+    <div class="meta"><span class="price">1,320円</span><span class="stock ok">○：予約受付中</span></div>
+    <div class="cats"><span class="cat">ふたなり</span> <span class="cat">放尿</span></div>
+    <p class="note">ふたなりみたらいクンがケツアナにくどれいになる話。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="メス堕ち 痴漢">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031349945/" target="_blank" rel="noopener">
+    <img src="assets/img/040031349945.jpg" alt="メス堕ち痴漢電車" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031349945/" target="_blank" rel="noopener">メス堕ち痴漢電車</a></h3>
+    <p class="by">MIDSUMMER MADNESS / 総長</p>
+    <div class="meta"><span class="price">1,099円</span><span class="stock ok">○：在庫あり</span></div>
+    <div class="cats"><span class="cat">メス堕ち</span> <span class="cat">痴漢</span></div>
+    <p class="note">メス堕ちした男が痴漢電車に…という内容のメス堕ちもの。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="ふたなり ロリ">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031351882/" target="_blank" rel="noopener">
+    <img src="assets/img/040031351882.jpg" alt="フタナリ女騎士に無理やりヤられちゃうロリっ子の話" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031351882/" target="_blank" rel="noopener">フタナリ女騎士に無理やりヤられちゃうロリっ子の話</a></h3>
+    <p class="by">青空少女 / 白根たいと</p>
+    <div class="meta"><span class="price">550円</span><span class="stock ok">○：予約受付中</span></div>
+    <div class="cats"><span class="cat">ふたなり</span> <span class="cat">ロリ</span></div>
+    <p class="note">フタナリ女騎士に無理やりヤられちゃうロリっ子の話。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="ふたなり プリパラ">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031359842/" target="_blank" rel="noopener">
+    <img src="assets/img/040031359842.jpg" alt="かわいい夜ふかし、はじめます" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031359842/" target="_blank" rel="noopener">かわいい夜ふかし、はじめます</a></h3>
+    <p class="by">mint julep / ちょも</p>
+    <div class="meta"><span class="price">787円</span><span class="stock low">△：予約残りわずか</span></div>
+    <div class="cats"><span class="cat">ふたなり</span> <span class="cat">プリパラ</span></div>
+    <p class="note">ふたなりそふぃ×レオナのパジャマパーティもの。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="男の娘">
+  <a class="cover" href="https://ec.toranoana.jp/joshi_r/ec/item/040031359503/" target="_blank" rel="noopener">
+    <img src="assets/img/040031359503.jpg" alt="忘年会のコンパニオンが来ないので社長が代わって接待します。" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/joshi_r/ec/item/040031359503/" target="_blank" rel="noopener">忘年会のコンパニオンが来ないので社長が代わって接待します。</a></h3>
+    <p class="by">CHERRY BLOSSOMS</p>
+    <div class="meta"><span class="price">787円</span><span class="stock ok">○：在庫あり</span></div>
+    <div class="cats"><span class="cat">男の娘</span></div>
+    <p class="note">忘年会コンパニオンの代わりに社長が接待に出る話。男の娘ジャンル。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="男の娘 女装">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031354165/" target="_blank" rel="noopener">
+    <img src="assets/img/040031354165.jpg" alt="ワンチャン男の娘は複数プレイが好き" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031354165/" target="_blank" rel="noopener">ワンチャン男の娘は複数プレイが好き</a></h3>
+    <p class="by">Ｐｆａｃｔｏｒｙ / ピカチュリン</p>
+    <div class="meta"><span class="price">1,099円</span><span class="stock ok">○：在庫あり</span></div>
+    <div class="cats"><span class="cat">男の娘</span> <span class="cat">女装</span></div>
+    <p class="note">ギャル友達に女装させられた日から特殊な性癖を持つようになった男の娘の話。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="女装 男の娘">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031359726/" target="_blank" rel="noopener">
+    <img src="assets/img/040031359726.jpg" alt="僕がオンナノコにされた日 『お母さんの彼氏』のおじさんに女装姿で抱かれたい・・・ 母子親子丼・男の娘セックス" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031359726/" target="_blank" rel="noopener">僕がオンナノコにされた日 『お母さんの彼氏』のおじさんに女装姿で抱かれたい・・・ 母子親子丼・男の娘セックス</a></h3>
+    <p class="by">新生フロンティア(新生ロリショタ) / kozi</p>
+    <div class="meta"><span class="price">880円</span><span class="stock ok">○：予約受付中</span></div>
+    <div class="cats"><span class="cat">女装</span> <span class="cat">男の娘</span></div>
+    <p class="note">母親の彼氏に女装姿で抱かれたい美少年ちとせ。女装男子受け。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="男の娘 ホモ">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031359393/" target="_blank" rel="noopener">
+    <img src="assets/img/040031359393.jpg" alt="ぼくたちホモじゃ無いですもんね" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031359393/" target="_blank" rel="noopener">ぼくたちホモじゃ無いですもんね</a></h3>
+    <p class="by">EGO DANCE / 七松建司</p>
+    <div class="meta"><span class="price">787円</span><span class="stock ok">○：予約受付中</span></div>
+    <div class="cats"><span class="cat">男の娘</span> <span class="cat">ホモ</span></div>
+    <p class="note">自称ノンケの男の娘好き男子同士が言い張りながらホモセックスする話。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="男の娘 懺悔">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031359195/" target="_blank" rel="noopener">
+    <img src="assets/img/040031359195.jpg" alt="ケツハメ懺悔室～男の娘シスターのケツ穴に中出し生ハメ懺悔へ通う日々～" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031359195/" target="_blank" rel="noopener">ケツハメ懺悔室～男の娘シスターのケツ穴に中出し生ハメ懺悔へ通う日々～</a></h3>
+    <p class="by">Full Shock!!!! / 赤口</p>
+    <div class="meta"><span class="price">792円</span><span class="stock ok">○：予約受付中</span></div>
+    <div class="cats"><span class="cat">男の娘</span> <span class="cat">懺悔</span></div>
+    <p class="note">男の娘シスターのケツ穴に中出し生ハメ懺悔へ通う日々。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="男の娘 ホモ">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031359174/" target="_blank" rel="noopener">
+    <img src="assets/img/040031359174.jpg" alt="オスガキ３号くん理解らせホモ教育" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031359174/" target="_blank" rel="noopener">オスガキ３号くん理解らせホモ教育</a></h3>
+    <p class="by">くろぽぷら / ニャックル</p>
+    <div class="meta"><span class="price">825円</span><span class="stock ok">○：予約受付中</span></div>
+    <div class="cats"><span class="cat">男の娘</span> <span class="cat">ホモ</span></div>
+    <p class="note">オスガキ3号くんにホモを理解させる教育もの。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="男の娘 アイドル">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031358551/" target="_blank" rel="noopener">
+    <img src="assets/img/040031358551.jpg" alt="男の娘アイドル愛野みるくマイクロビキニでなしくずしファック" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031358551/" target="_blank" rel="noopener">男の娘アイドル愛野みるくマイクロビキニでなしくずしファック</a></h3>
+    <p class="by">関サバト / 作</p>
+    <div class="meta"><span class="price">880円</span><span class="stock ok">○：予約受付中</span></div>
+    <div class="cats"><span class="cat">男の娘</span> <span class="cat">アイドル</span></div>
+    <p class="note">男の娘アイドル愛野みるくがマイクロビキニでなしくずしファックされる話。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="男の娘">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031359937/" target="_blank" rel="noopener">
+    <img src="assets/img/040031359937.jpg" alt="サブカル×ヤンキー2" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031359937/" target="_blank" rel="noopener">サブカル×ヤンキー2</a></h3>
+    <p class="by">こねこ組 / ぽろん</p>
+    <div class="meta"><span class="price">787円</span><span class="stock ok">○：予約受付中</span></div>
+    <div class="cats"><span class="cat">男の娘</span></div>
+    <p class="note">男の娘バレを利用してイタズラ・襲う読み切り漫画（サブカル×ヤンキー2）。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="男の娘 記念本">
+  <a class="cover" href="https://ec.toranoana.jp/joshi_r/ec/item/040031350214/" target="_blank" rel="noopener">
+    <img src="assets/img/040031350214.jpg" alt="NUH 10th Anniversary" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/joshi_r/ec/item/040031350214/" target="_blank" rel="noopener">NUH 10th Anniversary</a></h3>
+    <p class="by">NUH</p>
+    <div class="meta"><span class="price">4,730円</span><span class="stock ok">○：予約受付中</span></div>
+    <div class="cats"><span class="cat">男の娘</span> <span class="cat">記念本</span></div>
+    <p class="note">NUH（森乃ばんび）10周年記念本。初心者女装男子・なおちゃん登場、豪華ゲスト付き。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="女体化 レズ">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031353960/" target="_blank" rel="noopener">
+    <img src="assets/img/040031353960.jpg" alt="女体化レズエステ　イベント用男女パック" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031353960/" target="_blank" rel="noopener">女体化レズエステ　イベント用男女パック</a></h3>
+    <p class="by"> / 琴音有波</p>
+    <div class="meta"><span class="price">1,320円</span><span class="stock low">△：予約残りわずか</span></div>
+    <div class="cats"><span class="cat">女体化</span> <span class="cat">レズ</span></div>
+    <p class="note">女体化レズエステのイベント用男女パック。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="性転換 TSF 寝取られ">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031351838/" target="_blank" rel="noopener">
+    <img src="assets/img/040031351838.jpg" alt="彼女と入れ替わった僕は寝取られる" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031351838/" target="_blank" rel="noopener">彼女と入れ替わった僕は寝取られる</a></h3>
+    <p class="by">Story Circle / 柊ぽぷら</p>
+    <div class="meta"><span class="price">1,540円</span><span class="stock ok">○：在庫あり</span></div>
+    <div class="cats"><span class="cat">性転換</span> <span class="cat">TSF</span> <span class="cat">寝取られ</span></div>
+    <p class="note">彼女と入れ替わった僕は寝取られる。性転換（TSF）もの。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="ショタ 男性受け">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031359398/" target="_blank" rel="noopener">
+    <img src="assets/img/040031359398.jpg" alt="高雄型4姉妹が深海棲艦プレイで射精させて秘密を聞き出しちゃうぞ" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031359398/" target="_blank" rel="noopener">高雄型4姉妹が深海棲艦プレイで射精させて秘密を聞き出しちゃうぞ</a></h3>
+    <p class="by">くるみ並木 / みたくるみ</p>
+    <div class="meta"><span class="price">1,210円</span><span class="stock ok">○：予約受付中</span></div>
+    <div class="cats"><span class="cat">ショタ</span> <span class="cat">男性受け</span></div>
+    <p class="note">高雄型4姉妹が深海棲艦プレイで囚われのショタ提督を責める話。男性（ショタ）受け。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="ショタ 男性受け">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031359882/" target="_blank" rel="noopener">
+    <img src="assets/img/040031359882.jpg" alt="お姉ちゃんといっしょ!!" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031359882/" target="_blank" rel="noopener">お姉ちゃんといっしょ!!</a></h3>
+    <p class="by">乙姫堂 / 乙丸</p>
+    <div class="meta"><span class="price">440円</span><span class="stock ok">○：予約受付中</span></div>
+    <div class="cats"><span class="cat">ショタ</span> <span class="cat">男性受け</span></div>
+    <p class="note">コナンがおねショタとして蘭や灰原にキモチいいことをされる話。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="ショタ">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031359336/" target="_blank" rel="noopener">
+    <img src="assets/img/040031359336.jpg" alt="ロンよりショタコ" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031359336/" target="_blank" rel="noopener">ロンよりショタコ</a></h3>
+    <p class="by">みずも倶楽部 / 水城たくや</p>
+    <div class="meta"><span class="price">715円</span><span class="stock ok">○：予約受付中</span></div>
+    <div class="cats"><span class="cat">ショタ</span></div>
+    <p class="note">『ロンよりショタコ』。ショタ系作品。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="ショタ BL系">
+  <a class="cover" href="https://ec.toranoana.jp/joshi_r/ec/item/040031359642/" target="_blank" rel="noopener">
+    <img src="assets/img/040031359642.jpg" alt="余千仲 ― 絶色の舞妓少年　極寒のバレエ苦行" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/joshi_r/ec/item/040031359642/" target="_blank" rel="noopener">余千仲 ― 絶色の舞妓少年　極寒のバレエ苦行</a></h3>
+    <p class="by">白夜の弦音</p>
+    <div class="meta"><span class="price">1,980円</span><span class="stock ok">○：予約受付中</span></div>
+    <div class="cats"><span class="cat">ショタ</span> <span class="cat">BL系</span></div>
+    <p class="note">『余千仲 ― 絶色の舞妓少年　極寒のバレエ苦行』。舞妓少年もの。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="SM ドM 調教 露出">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031350124/" target="_blank" rel="noopener">
+    <img src="assets/img/040031350124.jpg" alt="彼女の親友でドМなギャルが押しかけて来た2" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031350124/" target="_blank" rel="noopener">彼女の親友でドМなギャルが押しかけて来た2</a></h3>
+    <p class="by">徒歩三分 / チャダ</p>
+    <div class="meta"><span class="price">1,257円</span><span class="stock ok">○：在庫あり</span></div>
+    <div class="cats"><span class="cat">SM</span> <span class="cat">ドM</span> <span class="cat">調教</span> <span class="cat">露出</span></div>
+    <p class="note">ドMスケベギャルが親友の恋人に虐めてほしいと迫る続編。公園露出・放尿・アナルビーズ等の変態調教プレイ。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="羞恥 SM">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031358337/" target="_blank" rel="noopener">
+    <img src="assets/img/040031358337.jpg" alt="イジワル保健医の羞恥指導3" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031358337/" target="_blank" rel="noopener">イジワル保健医の羞恥指導3</a></h3>
+    <p class="by">羞恥工房 / 工房長</p>
+    <div class="meta"><span class="price">787円</span><span class="stock ok">○：在庫あり</span></div>
+    <div class="cats"><span class="cat">羞恥</span> <span class="cat">SM</span></div>
+    <p class="note">名門女子校のイジワル保健医が女子生徒に恥ずかしい指導をする話の続き。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="露出 羞恥">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031359886/" target="_blank" rel="noopener">
+    <img src="assets/img/040031359886.jpg" alt="こまろ頑張る" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031359886/" target="_blank" rel="noopener">こまろ頑張る</a></h3>
+    <p class="by">雷神会 / はるきゲにあ</p>
+    <div class="meta"><span class="price">660円</span><span class="stock ok">○：予約受付中</span></div>
+    <div class="cats"><span class="cat">露出</span> <span class="cat">羞恥</span></div>
+    <p class="note">生徒会にも穴はある！陸奥こまろ淫行本。校舎での露出歩行・男子トイレフェラ等。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="催眠 NTR">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031359816/" target="_blank" rel="noopener">
+    <img src="assets/img/040031359816.jpg" alt="なつやすみのさいみん自由研究　総集編" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031359816/" target="_blank" rel="noopener">なつやすみのさいみん自由研究　総集編</a></h3>
+    <p class="by">ねこばす停 / しゃあ</p>
+    <div class="meta"><span class="price">1,430円</span><span class="stock ok">○：予約受付中</span></div>
+    <div class="cats"><span class="cat">催眠</span> <span class="cat">NTR</span></div>
+    <p class="note">催眠アプリNTRシリーズの総集編。書き下ろし漫画付き。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="催眠 奴隷 屈服">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031359197/" target="_blank" rel="noopener">
+    <img src="assets/img/040031359197.jpg" alt="春風亭催淫祕話4" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031359197/" target="_blank" rel="noopener">春風亭催淫祕話4</a></h3>
+    <p class="by">感電少女注意報 / 真冬</p>
+    <div class="meta"><span class="price">1,100円</span><span class="stock ok">○：予約受付中</span></div>
+    <div class="cats"><span class="cat">催眠</span> <span class="cat">奴隷</span> <span class="cat">屈服</span></div>
+    <p class="note">春風亭催淫祕話4。催眠・奴隷・屈服ジャンル。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="調教 SM">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031359378/" target="_blank" rel="noopener">
+    <img src="assets/img/040031359378.jpg" alt="ギャル肉便器調教日記II" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031359378/" target="_blank" rel="noopener">ギャル肉便器調教日記II</a></h3>
+    <p class="by">K.A.D / ロケット岡星</p>
+    <div class="meta"><span class="price">1,320円</span><span class="stock ok">○：予約受付中</span></div>
+    <div class="cats"><span class="cat">調教</span> <span class="cat">SM</span></div>
+    <p class="note">ギャル肉便器調教日記II。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="触手 SM">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031359062/" target="_blank" rel="noopener">
+    <img src="assets/img/040031359062.jpg" alt="グロープ・トラップ - 敗北者の末路 -" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031359062/" target="_blank" rel="noopener">グロープ・トラップ - 敗北者の末路 -</a></h3>
+    <p class="by">ねこのてしょぼう / ねこんた</p>
+    <div class="meta"><span class="price">660円</span><span class="stock ok">○：予約受付中</span></div>
+    <div class="cats"><span class="cat">触手</span> <span class="cat">SM</span></div>
+    <p class="note">グロープ・トラップ - 敗北者の末路 -。触手もの。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="露出 SM">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031354231/" target="_blank" rel="noopener">
+    <img src="assets/img/040031354231.jpg" alt="露出オトメDEKAPAI EDITION「90cmOverおっぱいGirls」" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031354231/" target="_blank" rel="noopener">露出オトメDEKAPAI EDITION「90cmOverおっぱいGirls」</a></h3>
+    <p class="by">ACTIVA / SMAC</p>
+    <div class="meta"><span class="price">990円</span><span class="stock ok">○：在庫あり</span></div>
+    <div class="cats"><span class="cat">露出</span> <span class="cat">SM</span></div>
+    <p class="note">露出オトメDEKAPAI EDITION。90cmOverおっぱいGirlsの露出もの。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="露出 SM">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031356914/" target="_blank" rel="noopener">
+    <img src="assets/img/040031356914.jpg" alt="露出少女倶楽部7Re:" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031356914/" target="_blank" rel="noopener">露出少女倶楽部7Re:</a></h3>
+    <p class="by">ミントチョコレート / 氷室光一</p>
+    <div class="meta"><span class="price">1,572円</span><span class="stock ok">○：予約受付中</span></div>
+    <div class="cats"><span class="cat">露出</span> <span class="cat">SM</span></div>
+    <p class="note">露出少女倶楽部7Re:。露出少女ものシリーズ。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="調教 プリキュア">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031354684/" target="_blank" rel="noopener">
+    <img src="assets/img/040031354684.jpg" alt="とけたアイスと名探偵 プリキュア調教攻略森亜るるか" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031354684/" target="_blank" rel="noopener">とけたアイスと名探偵 プリキュア調教攻略森亜るるか</a></h3>
+    <p class="by">神聖ファウンテン / 小泉ひつじ</p>
+    <div class="meta"><span class="price">1,572円</span><span class="stock ok">○：予約受付中</span></div>
+    <div class="cats"><span class="cat">調教</span> <span class="cat">プリキュア</span></div>
+    <p class="note">プリキュア調教攻略森亜るるか。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="催眠 SM">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031355591/" target="_blank" rel="noopener">
+    <img src="assets/img/040031355591.jpg" alt="この催眠アプリってホントに効いてるよな…？な！？" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031355591/" target="_blank" rel="noopener">この催眠アプリってホントに効いてるよな…？な！？</a></h3>
+    <p class="by">クレスタ / 呉マサヒロ</p>
+    <div class="meta"><span class="price">880円</span><span class="stock ok">○：予約受付中</span></div>
+    <div class="cats"><span class="cat">催眠</span> <span class="cat">SM</span></div>
+    <p class="note">『この催眠アプリってホントに効いてるよな…？な！？』呉マサヒロ。催眠アプリもの。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="催眠 餓狼">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031354501/" target="_blank" rel="noopener">
+    <img src="assets/img/040031354501.jpg" alt="不知火催眠交尾" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031354501/" target="_blank" rel="noopener">不知火催眠交尾</a></h3>
+    <p class="by">御姉狂 / ML</p>
+    <div class="meta"><span class="price">660円</span><span class="stock ok">○：予約受付中</span></div>
+    <div class="cats"><span class="cat">催眠</span> <span class="cat">餓狼</span></div>
+    <p class="note">不知火催眠交尾。餓狼伝説の催眠もの。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="洗脳 レズ">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031352973/" target="_blank" rel="noopener">
+    <img src="assets/img/040031352973.jpg" alt="聖女が厄介すぎるのでレズトラップで洗脳して性処理係にします" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031352973/" target="_blank" rel="noopener">聖女が厄介すぎるのでレズトラップで洗脳して性処理係にします</a></h3>
+    <p class="by">聖華快楽書店 / エルトリア</p>
+    <div class="meta"><span class="price">1,100円</span><span class="stock ok">○：予約受付中</span></div>
+    <div class="cats"><span class="cat">洗脳</span> <span class="cat">レズ</span></div>
+    <p class="note">聖女が厄介すぎるのでレズトラップで洗脳して性処理係にします。聖華快楽書店。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="露出 アイマス">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031353791/" target="_blank" rel="noopener">
+    <img src="assets/img/040031353791.jpg" alt="千枝の誰にも言えない露出" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031353791/" target="_blank" rel="noopener">千枝の誰にも言えない露出</a></h3>
+    <p class="by">くーねりあす / くー</p>
+    <div class="meta"><span class="price">660円</span><span class="stock ok">○：予約受付中</span></div>
+    <div class="cats"><span class="cat">露出</span> <span class="cat">アイマス</span></div>
+    <p class="note">千枝の誰にも言えない露出。シンデレラガールズの千枝もの。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="マゾ SM">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031353602/" target="_blank" rel="noopener">
+    <img src="assets/img/040031353602.jpg" alt="マゾ治療クリニックで働く爆乳女医のお姉さん" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031353602/" target="_blank" rel="noopener">マゾ治療クリニックで働く爆乳女医のお姉さん</a></h3>
+    <p class="by">御饅頭帝国の逆襲 / 饅頭子さん</p>
+    <div class="meta"><span class="price">1,584円</span><span class="stock ok">○：予約受付中</span></div>
+    <div class="cats"><span class="cat">マゾ</span> <span class="cat">SM</span></div>
+    <p class="note">マゾ治療クリニックで働く爆乳女医のお姉さん。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="奴隷 シンフォギア">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031353382/" target="_blank" rel="noopener">
+    <img src="assets/img/040031353382.jpg" alt="奴隷戦姫絶頂3" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031353382/" target="_blank" rel="noopener">奴隷戦姫絶頂3</a></h3>
+    <p class="by">モノクロ犬 / 鬼onスープ</p>
+    <div class="meta"><span class="price">847円</span><span class="stock ok">○：予約受付中</span></div>
+    <div class="cats"><span class="cat">奴隷</span> <span class="cat">シンフォギア</span></div>
+    <p class="note">奴隷戦姫絶頂3。戦姫絶唱シンフォギアの奴隷もの。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="露出 SM">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031349337/" target="_blank" rel="noopener">
+    <img src="assets/img/040031349337.jpg" alt="ちる露出28" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031349337/" target="_blank" rel="noopener">ちる露出28</a></h3>
+    <p class="by">ちみはうす / たかぴ</p>
+    <div class="meta"><span class="price">660円</span><span class="stock ok">○：予約受付中</span></div>
+    <div class="cats"><span class="cat">露出</span> <span class="cat">SM</span></div>
+    <p class="note">ちる露出28。露出ものシリーズ。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="コスプレ コスプレイヤー">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031359700/" target="_blank" rel="noopener">
+    <img src="assets/img/040031359700.jpg" alt="昼は笑顔で神ファンサ　夜はベッドで性接待　天然神乳レイヤー　本番アリのコスプレ枕営業" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031359700/" target="_blank" rel="noopener">昼は笑顔で神ファンサ　夜はベッドで性接待　天然神乳レイヤー　本番アリのコスプレ枕営業</a></h3>
+    <p class="by">SSB / まりりん</p>
+    <div class="meta"><span class="price">990円</span><span class="stock ok">○：予約受付中</span></div>
+    <div class="cats"><span class="cat">コスプレ</span> <span class="cat">コスプレイヤー</span></div>
+    <p class="note">コミケのコスプレイヤー・ふみかが性接待に出る話。本編もコミケもの。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="コスプレ">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031350264/" target="_blank" rel="noopener">
+    <img src="assets/img/040031350264.jpg" alt="コスプレ部はヤリサーでした。(Mon)" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031350264/" target="_blank" rel="noopener">コスプレ部はヤリサーでした。(Mon)</a></h3>
+    <p class="by">くわい屋 / Mon</p>
+    <div class="meta"><span class="price">1,100円</span><span class="stock ok">○：在庫あり</span></div>
+    <div class="cats"><span class="cat">コスプレ</span></div>
+    <p class="note">コスプレ部はヤリサーでした。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="コスプレ メイド">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031359500/" target="_blank" rel="noopener">
+    <img src="assets/img/040031359500.jpg" alt="JKとメイド服" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031359500/" target="_blank" rel="noopener">JKとメイド服</a></h3>
+    <p class="by">ベベロンチーノ星 / べってぃ</p>
+    <div class="meta"><span class="price">990円</span><span class="stock ok">○：予約受付中</span></div>
+    <div class="cats"><span class="cat">コスプレ</span> <span class="cat">メイド</span></div>
+    <p class="note">JKとメイド服。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="コスプレ メイド">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031359755/" target="_blank" rel="noopener">
+    <img src="assets/img/040031359755.jpg" alt="先生はメイドのアリスも攻略しますか？2" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031359755/" target="_blank" rel="noopener">先生はメイドのアリスも攻略しますか？2</a></h3>
+    <p class="by">ActiveMover / 有河サトル</p>
+    <div class="meta"><span class="price">880円</span><span class="stock ok">○：予約受付中</span></div>
+    <div class="cats"><span class="cat">コスプレ</span> <span class="cat">メイド</span></div>
+    <p class="note">先生はメイドのアリスも攻略しますか？2。</p>
+  </div>
+</article>
+<article class="card" data-day="3" data-cats="コスプレ NTR">
+  <a class="cover" href="https://ec.toranoana.jp/tora_r/ec/item/040031359399/" target="_blank" rel="noopener">
+    <img src="assets/img/040031359399.jpg" alt="人気同人作家の妻とラブラブ新婚性活でもコスプレ売り子が淫乱すぎてオフパコNTRしてしまうボクなんです" loading="lazy">
+    <span class="day-badge d3">3日目</span>
+  </a>
+  <div class="body">
+    <h3><a href="https://ec.toranoana.jp/tora_r/ec/item/040031359399/" target="_blank" rel="noopener">人気同人作家の妻とラブラブ新婚性活でもコスプレ売り子が淫乱すぎてオフパコNTRしてしまうボクなんです</a></h3>
+    <p class="by">でーわぃてーむ / DYTM</p>
+    <div class="meta"><span class="price">880円</span><span class="stock ok">○：予約受付中</span></div>
+    <div class="cats"><span class="cat">コスプレ</span> <span class="cat">NTR</span></div>
+    <p class="note">コスプレ売り子がオフパコNTRしてしまう話。</p>
+  </div>
+</article>
+</div>
+<footer>
+データ出典: とらのあな通販（男性向け・女性向け成年向け）コミックマーケット109 2日目/3日目 発行作品一覧（2026/12/29時点・在庫○/△のみ）。価格・在庫は変動します。購入は会場または通販で。詳細は report.md 参照。
+</footer>
+<script>
+const cards=[...document.querySelectorAll('.card')];
+let day='all',cat=null;
+function apply(){
+  let n=0;
+  cards.forEach(c=>{
+    const okD=day==='all'||c.dataset.day===day;
+    const okC=!cat||c.dataset.cats.split(' ').includes(cat);
+    c.style.display=(okD&&okC)?'':'none';
+    if(okD&&okC)n++;
+  });
+  document.getElementById('count').textContent=n+' 件';
+}
+document.querySelectorAll('button[data-f]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('button[data-f]').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');day=b.dataset.f;apply();
+});
+document.querySelectorAll('button[data-c]').forEach(b=>b.onclick=()=>{
+  cat=(cat===b.dataset.c)?null:b.dataset.c;
+  document.querySelectorAll('button[data-c]').forEach(x=>x.classList.toggle('on',x===b&&cat===b.dataset.c));
+  apply();
+});
+apply();
+</script>
+</body>
+</html>
