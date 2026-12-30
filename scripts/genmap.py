@@ -736,8 +736,9 @@ grid.addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(b)j
 
 /* ---------- 確定・書き出し ---------- */
 const finp=$('#finp'),finlist=$('#finlist');
+const pri=m=>(m.cats||[]).includes('最優先')?0:1;
 const finalList=()=>MARKERS.filter(m=>m.type==='item')
-  .sort((a,b)=>(a.day+a.hall+a.space).localeCompare(b.day+b.hall+b.space,'ja'));
+  .sort((a,b)=>pri(a)-pri(b)||(a.day+a.hall+a.space).localeCompare(b.day+b.hall+b.space,'ja'));
 $('#fin').onclick=()=>{
   const list=finalList();
   $('#finp b').textContent=`買うリスト（確定） ${list.length}件`;
