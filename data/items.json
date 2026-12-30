@@ -9113,5 +9113,65 @@
   ],
   "note": "木曜日 東ニ07a｜お品書き:新刊R18漫画¥600、委託『なんかめすがきでふせいなやつ』B5/8p特典チェキ付¥500、fanbox支援者限定アクキー、無配ペーパー。隣ニ07b マジカル☆まななも男の娘漫画。",
   "space": "木曜日 東ニ07a"
+ },
+ {
+  "day": "3",
+  "code": "wc_24024101",
+  "title": "AIエージェントと歩むWii U POS開発（新刊 A5/32p ¥700）",
+  "circle": "おうちPOS部 / あおい",
+  "actor": "",
+  "price": "700",
+  "thumb": "",
+  "genre": "技術書",
+  "stock": "",
+  "samples": [],
+  "url": "https://x.com/OuchiPOS/status/2137926813414527108",
+  "subgenre": "",
+  "coupling": "",
+  "mainchar": "",
+  "comment": "",
+  "tags": [
+   "技術書",
+   "POS・決済",
+   "Xいいね"
+  ],
+  "img": "wc_24024101",
+  "cats": [
+   "技術書",
+   "POS・決済",
+   "Xいいね"
+  ],
+  "note": "木曜日 東メ31b｜新刊はWii UのPOS開発本(AIエージェント要素ほぼ無しのタイトル詐欺本とのこと)。既刊:POSレジの作り方～QT-200&ECS-777～編¥500/Stripeではじめるキャッシュレス決済入門¥500。カード・電子マネー・QR各種支払い可。",
+  "space": "木曜日 東メ31b"
+ },
+ {
+  "day": "3",
+  "code": "wc_24024150",
+  "title": "Stripe Reader S700で動く！？自作POS入門 セルフレジ編（新刊 A5/99p ¥1000）",
+  "circle": "くらふとらぼ / 天瀬 倉",
+  "actor": "",
+  "price": "1000",
+  "thumb": "",
+  "genre": "技術書",
+  "stock": "",
+  "samples": [],
+  "url": "https://x.com/OuchiPOS/status/2137926813414527108",
+  "subgenre": "",
+  "coupling": "",
+  "mainchar": "",
+  "comment": "",
+  "tags": [
+   "技術書",
+   "POS・決済",
+   "Xいいね"
+  ],
+  "img": "wc_24024150",
+  "cats": [
+   "技術書",
+   "POS・決済",
+   "Xいいね"
+  ],
+  "note": "木曜日 東メ31a｜Stripe Reader S700を使った自作セルフレジ本。既刊:Stripeではじめるキャッシュレス決済入門¥500。現金+カード支払い可(電子マネー・QRはおうちPOS部準拠)。隣メ30abはPOS・CCT Lab.で決済機器本エリアが密集。",
+  "space": "木曜日 東メ31a"
  }
 ]
