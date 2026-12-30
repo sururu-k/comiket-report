@@ -376,20 +376,6 @@ footer{color:var(--mute);font-size:.74rem;padding-bottom:40px}
 
   <div class="wrap maps2">
     <div class="mpane">
-      <h3 class="mtitle d2">2日目 <small>12/30（水）</small><b class="mcount" id="mc2"></b></h3>
-      <div class="mapframe">
-        <div class="mapscroll" id="ms2"><div class="sizer" id="sz2"><div class="canvas" id="cv2"></div></div></div>
-        <div class="mapui zoomctl" aria-label="ズーム">
-          <button type="button" id="zi2" title="拡大">＋</button>
-          <button type="button" id="zo2" title="縮小">−</button>
-          <button type="button" id="zf2" title="ホール全体を表示" style="font-size:.7rem">全体</button>
-          <div class="zl" id="zl2">100%</div>
-        </div>
-        <div class="mapui hint">ドラッグで移動 · Ctrl+ホイールでズーム · スペースをクリックで詳細</div>
-        <div class="mapui minimap" id="mm2" title="クリックで移動"><div class="mmcanvas" id="mmc2"></div><div class="viewport" id="vp2"></div></div>
-      </div>
-    </div>
-    <div class="mpane">
       <h3 class="mtitle d3">3日目 <small>12/31（木）</small><b class="mcount" id="mc3"></b></h3>
       <div class="mapframe">
         <div class="mapscroll" id="ms3"><div class="sizer" id="sz3"><div class="canvas" id="cv3"></div></div></div>
@@ -422,7 +408,7 @@ footer{color:var(--mute);font-size:.74rem;padding-bottom:40px}
     <label class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
       <input type="search" id="q" placeholder="タイトル・サークル・番号で検索" autocomplete="off"></label>
     <div class="grp"><span class="lbl">日付</span>
-      <div class="seg" role="group" id="fday"><button type="button" data-fday="all" aria-pressed="true">すべて<b>__NITEMS__</b></button><button type="button" data-fday="2" aria-pressed="false">2日目<b>__NDAY2__</b></button><button type="button" data-fday="3" aria-pressed="false">3日目<b>__NDAY3__</b></button></div></div>
+      <div class="seg" role="group" id="fday"><button type="button" data-fday="all" aria-pressed="false">すべて<b>__NITEMS__</b></button><button type="button" data-fday="2" aria-pressed="false">2日目<b>__NDAY2__</b></button><button type="button" data-fday="3" aria-pressed="true">3日目<b>__NDAY3__</b></button></div></div>
     <div class="grp"><span class="lbl">場所</span>
       <div class="seg" role="group" id="fplace"><button type="button" data-place="all" aria-pressed="true">すべて</button>__PLACEBTNS__</div></div>
     <button type="button" class="linkbtn" id="reset" hidden>条件をクリア</button>
@@ -546,8 +532,8 @@ function makeMap(day){
     openPair(M,pair,e.clientX)});
   return M;
 }
-const MAPS={'2':makeMap('2'),'3':makeMap('3')};
-addEventListener('resize',()=>{MAPS[2].recalc();MAPS[3].recalc()});
+const MAPS={'3':makeMap('3')};
+addEventListener('resize',()=>{for(const m of Object.values(MAPS))m.recalc()});
 
 /* ---------- info panel ---------- */
 function linksHTML(c,wid){
@@ -587,11 +573,11 @@ function openPair(M,pair,clientX){
   tip.innerHTML=`<div class="tip-head"><span class="where">${M.day}日目 ${esc(DAYLABEL[M.day])} · ${esc(HALLNAME[st.hall])} · ${esc(pair)}</span><button type="button" class="tip-x" aria-label="閉じる">×</button></div><div class="tip-scroll">${body}</div>`;
   tip.classList.toggle('left',clientX>innerWidth/2);
   tip.hidden=false;tip.querySelector('.tip-scroll').scrollTop=0;
-  MAPS[2].sel.style.display='none';MAPS[3].sel.style.display='none';
+  for(const m of Object.values(MAPS))m.sel.style.display='none';
   const l=SLOC[st.hall][pair];
   if(l){M.sel.style.left=l[0]*CW+'px';M.sel.style.top=l[1]*CH+'px';M.sel.style.display='block'}
 }
-function closeTip(){tip.hidden=true;MAPS[2].sel.style.display='none';MAPS[3].sel.style.display='none'}
+function closeTip(){tip.hidden=true;for(const m of Object.values(MAPS))m.sel.style.display='none'}
 tip.addEventListener('click',e=>{
   if(e.target.closest('.tip-x'))return closeTip();
   const a=e.target.closest('a[data-card]');
@@ -609,17 +595,17 @@ function updateCounts(){
     b.querySelector('b').textContent=n2+n3;b.classList.toggle('zero',!(n2+n3));
     b.title=`${HALLNAME[b.dataset.hall]}：購入候補 2日目${n2}件・3日目${n3}件`});
   $$('.lg').forEach(b=>b.querySelector('b').textContent=cnt(m=>m.type===b.dataset.layer&&m.hall===st.hall));
-  $('#mc2').textContent='購入候補 '+cnt(m=>m.type==='item'&&m.day==='2'&&m.hall===st.hall)+'件';
+  const mc2=$('#mc2');if(mc2)mc2.textContent='購入候補 '+cnt(m=>m.type==='item'&&m.day==='2'&&m.hall===st.hall)+'件';
   $('#mc3').textContent='購入候補 '+cnt(m=>m.type==='item'&&m.day==='3'&&m.hall===st.hall)+'件';
 }
-function renderAll(reset){MAPS[2].render(reset);MAPS[3].render(reset);updateCounts()}
+function renderAll(reset){for(const m of Object.values(MAPS))m.render(reset);updateCounts()}
 function setHall(h){if(st.hall===h)return;st.hall=h;press($$('.seg.hall button'),$(`.seg.hall button[data-hall="${h}"]`));closeTip();renderAll(true)}
 $$('.seg.hall button').forEach(b=>b.onclick=()=>setHall(b.dataset.hall));
 $$('.lg').forEach(b=>b.onclick=()=>{
   const k=b.dataset.layer;st.layers[k]=!st.layers[k];b.setAttribute('aria-pressed',String(st.layers[k]));renderAll(false);
 });
 $('#tolist').onclick=()=>{
-  lf.day='all';lf.place=st.hall;syncListUI();applyList();
+  lf.day='3';lf.place=st.hall;syncListUI();applyList();
   $('#list').scrollIntoView({behavior:'smooth'});
 };
 
@@ -644,7 +630,7 @@ function showCard(code){
 
 /* ---------- list ---------- */
 const grid=$('#grid'),cards=$$('.card');
-const lf={q:'',day:'all',place:'all',cat:null,sort:'space'};
+const lf={q:'',day:'3',place:'all',cat:null,sort:'space'};
 const pnum=c=>c.dataset.price===''?null:+c.dataset.price;
 const SORTS={
   space:(a,b)=>a.dataset.so-b.dataset.so,
@@ -693,7 +679,7 @@ renderAll(true);syncListUI();applyList();
 </body></html>'''
 
 day_btns = ''.join(
-    f'<button type="button" data-day="{d}" aria-pressed="{str(d == "2").lower()}">{d}日目 <small>{DAYLABEL[d]}</small></button>'
+    f'<button type="button" data-day="{d}" aria-pressed="{str(d == "3").lower()}">{d}日目 <small>{DAYLABEL[d]}</small></button>'
     for d in ['2', '3'])
 hall_btns = ''.join(
     f'<button type="button" data-hall="{h}" aria-pressed="{str(h == "e123").lower()}">{HALLSHORT[h]}<b>0</b></button>'
