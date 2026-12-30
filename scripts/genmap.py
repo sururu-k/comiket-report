@@ -12,6 +12,14 @@ E = html.escape
 items = json.load(open(ROOT + '/data/items.json'))
 markers = json.load(open(ROOT + '/data/markers.json'))
 cells = json.load(open(ROOT + '/data/wc/cells.json'))
+# WCサークルの説明文（検索用）: code wc_{Id} → Description
+_desc = {}
+for _d in ('Day2', 'Day3'):
+    try:
+        for _c in json.load(open(f'{ROOT}/data/wc/circles_{_d}.json')):
+            _desc[f'wc_{_c["Id"]}'] = _c.get('Description') or ''
+    except FileNotFoundError:
+        pass
 
 HALL_ORDER = ['e123', 'e7', 's12', 'w12']
 HALLNAME = {'e123': '東1・2・3', 'e7': '東7', 's12': '南1・2', 'w12': '西1・2'}
@@ -95,7 +103,10 @@ for k, (i, p) in enumerate(zip(items, parsed)):
     by = E((i.get('circle') or '') + ((' / ' + i['actor']) if i.get('actor') else ''))
     img = f"assets/img/{i['code']}.jpg"
     q = unicodedata.normalize('NFKC', ' '.join([i['title'], i.get('circle') or '', i.get('actor') or '',
-                                                i.get('space') or '', p['sp'] if p else '', ' '.join(cats)])).lower()
+                                                i.get('space') or '', p['sp'] if p else '', ' '.join(cats),
+                                                i.get('note') or '', _desc.get(i['code'], ''),
+                                                i.get('genre') or '', i.get('subgenre') or '',
+                                                i.get('mainchar') or '', i.get('coupling') or ''])).lower()
     if p:
         hall = p['hall']
         group = f"{p['day']}日目 · {HALLNAME[hall]}"
