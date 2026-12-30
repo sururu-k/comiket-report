@@ -116,6 +116,7 @@ for k, (i, p) in enumerate(zip(items, parsed)):
              else '<div class="noimg">画像なし</div>')
     tags = ''.join(f'<span class="cat{" src" if c in SOURCE_CATS else ""}">{E(SOURCE_CATS.get(c, c))}</span>' for c in cats)
     cards.append(f'''<article class="card" id="c-{E(i['code'])}" data-i="{k}" data-day="{day}" data-so="{so}" data-price="{pn}" data-cats="{E('|'.join(cats))}" data-q="{E(q)}" data-g="{E(group)}"{geo}>
+  <button type="button" class="rmv" data-del="{E(i['code'])}" title="買うリストから外す">−</button>
   <a class="cover" href="{E(i['url'])}" target="_blank" rel="noopener">{cover}<span class="day-badge d{day}">{day}日目</span></a>
   <div class="body">
     {loc}
@@ -204,6 +205,25 @@ b,.num{font-variant-numeric:tabular-nums}
 .sw.hit{background:var(--hit);width:10px;height:10px;border-width:1.5px}
 .linkbtn{border:1px solid var(--line);background:transparent;border-radius:999px;padding:4px 12px;font-size:.78rem;color:var(--sub)}
 .linkbtn:hover{color:var(--ink);border-color:var(--line2)}
+#fin{color:#ff9ec7;border-color:rgba(255,93,162,.5)}
+.card{position:relative}
+.rmv{position:absolute;top:6px;right:6px;z-index:3;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:.95rem;line-height:1;cursor:pointer}
+.rmv:hover{background:#e04f7e}
+.ir .rmv{position:static;width:22px;height:22px;flex:none;font-size:.85rem;align-self:center}
+.editbtn{display:block;width:100%;margin:8px 0 4px;padding:7px;border-radius:9px;border:1px dashed var(--line2);background:transparent;color:var(--sub);font-size:.8rem;cursor:pointer}
+.editbtn.add:hover{border-color:#ff5da2;color:#ff9ec7}
+#finp{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:60;display:flex;align-items:center;justify-content:center}
+.finbox{background:var(--panel);border:1px solid var(--line);border-radius:14px;width:min(960px,94vw);max-height:86vh;display:flex;flex-direction:column}
+.finhead{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.finhead>b{font-size:.95rem}
+.finbtns{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.finbtns button{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:8px;padding:5px 11px;font-size:.78rem;cursor:pointer}
+.finbtns button:hover{border-color:var(--line2);color:#fff}
+.finlist{overflow:auto;padding:4px 16px 16px}
+.finlist table{width:100%;border-collapse:collapse;font-size:.8rem}
+.finlist th{position:sticky;top:0;background:var(--panel);text-align:left;color:var(--sub);padding:8px 8px 4px;border-bottom:1px solid var(--line)}
+.finlist td{padding:5px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.finlist td:nth-child(5){white-space:normal}
 #tolist{margin-left:auto}
 
 /* map */
@@ -372,6 +392,7 @@ footer{color:var(--mute);font-size:.74rem;padding-bottom:40px}
         <button type="button" class="lg" data-layer="hit" aria-pressed="true" title="説明文が趣味キーワードに合致したサークル。クリックで表示/非表示"><i class="sw hit"></i><span>趣味ヒット</span><b></b></button>
       </div></div>
     <button type="button" class="linkbtn" id="tolist" title="表示中の日付・ホールで一覧を絞り込む">このホールを一覧で ↓</button>
+    <button type="button" class="linkbtn" id="fin" title="現在の買うリストを確定して書き出す">✓ 確定・書き出し</button>
   </div></div>
 
   <div class="wrap maps2">
@@ -391,6 +412,16 @@ footer{color:var(--mute);font-size:.74rem;padding-bottom:40px}
     </div>
   </div>
   <div id="tip" role="dialog" aria-label="スペース情報" hidden></div>
+  <div id="finp" role="dialog" aria-label="買うリスト確定" hidden><div class="finbox">
+    <div class="finhead"><b>買うリスト（確定）</b>
+      <div class="finbtns">
+        <button type="button" id="fintext">テキストをコピー</button>
+        <button type="button" id="finjson">JSONダウンロード</button>
+        <button type="button" id="finreset">変更をリセット</button>
+        <button type="button" id="finclose">閉じる</button>
+      </div></div>
+    <div class="finlist" id="finlist"></div>
+  </div></div>
 </section>
 
 <section id="list">
@@ -439,7 +470,27 @@ function fmtPrice(p){return typeof p==='number'?p.toLocaleString('ja-JP')+'円':
 // セル座標 → 机番号
 const LOC={};
 for(const h in SLOC){const m=new Map();for(const [k,l] of Object.entries(SLOC[h]))m.set(l[0]+','+l[1],k);LOC[h]=m}
-MARKERS.forEach((m,i)=>{m.i=i;m.pair=m.space.replace(/[ab]+$/,'')});
+/* ---------- 手動編集（localStorageに保存） ---------- */
+const EDIT=JSON.parse(localStorage.getItem('c109edit')||'{"del":[],"add":{}}');
+EDIT.del=new Set(EDIT.del);
+for(let i=MARKERS.length-1;i>=0;i--){const m=MARKERS[i];if(m.type==='item'&&EDIT.del.has(m.img||m.space))MARKERS.splice(i,1)}
+for(const k in EDIT.add)MARKERS.push(EDIT.add[k]);
+function renorm(){MARKERS.forEach((m,i)=>{m.i=i;m.pair=m.space.replace(/[ab]+$/,'')})}
+renorm();
+function saveEdit(){localStorage.setItem('c109edit',JSON.stringify({del:[...EDIT.del],add:EDIT.add}))}
+let curM=null,curPair=null,curX=innerWidth/2;
+function delItem(code){
+  EDIT.del.add(code);
+  for(let i=MARKERS.length-1;i>=0;i--){const m=MARKERS[i];if(m.type==='item'&&(m.img||m.space)===code)MARKERS.splice(i,1)}
+  renorm();rmCard(code);
+  saveEdit();updateCounts();renderAll(false);
+}
+function addSpace(M,sp,c){
+  const wid=c&&c[5],l=SLOC[st.hall][sp.replace(/[ab]+$/,'')];
+  const m={type:'item',title:c?c[0]:sp,circle:c?c[0]:'',price:'',img:wid?`wc_${wid}`:'',url:wid?`https://classic-webcatalog.circle.ms/Circle/${wid}`:'',day:M.day,hall:st.hall,space:sp,x:l?l[0]*60+30:0,y:l?l[1]*80+40:0,cats:['手動追加'],wid};
+  EDIT.del.delete(m.img||m.space);EDIT.add[M.day+':'+sp]=m;MARKERS.push(m);renorm();
+  saveEdit();updateCounts();renderAll(false);
+}
 const PRI={hit:0,fav:1,item:2};
 
 /* ---------- map ---------- */
@@ -548,7 +599,7 @@ function itemRow(m){
   const u=safeUrl(m.url),hasCard=m.img&&document.getElementById('c-'+m.img);
   return `<div class="ir">${m.img?`<img src="assets/img/${esc(m.img)}.jpg" alt="" onerror="this.remove()">`:''}<div>
     <div class="ir-t">${esc(m.title)}</div><div class="ir-m">${esc(m.circle||'')}${m.price?' · '+esc(fmtPrice(m.price)):''}</div>
-    <div class="ir-l">${u?`<a href="${u}" target="_blank" rel="noopener">商品ページ ↗</a>`:''}${hasCard?`<a href="#c-${esc(m.img)}" data-card="${esc(m.img)}">一覧のカードへ ↓</a>`:''}</div></div></div>`;
+    <div class="ir-l">${u?`<a href="${u}" target="_blank" rel="noopener">商品ページ ↗</a>`:''}${hasCard?`<a href="#c-${esc(m.img)}" data-card="${esc(m.img)}">一覧のカードへ ↓</a>`:''}</div></div><button type="button" class="rmv" data-del="${esc(m.img||m.space)}" title="買うリストから外す">−</button></div>`;
 }
 function spaceSection(sp,c,list){
   const types=[...new Set(list.map(m=>m.type))].sort((a,b)=>PRI[b]-PRI[a]);
@@ -561,10 +612,12 @@ function spaceSection(sp,c,list){
   list.filter(m=>m.type==='hit').forEach(m=>h+=`<div class="note-row hit">趣味ヒット：${esc(m.genre)}</div>`);
   const items=list.filter(m=>m.type==='item');
   if(items.length)h+=`<div class="tc-items"><div class="tc-lbl">購入候補 ${items.length}件</div>${items.map(itemRow).join('')}</div>`;
+  else h+=`<button type="button" class="editbtn add" data-add="${esc(sp)}">＋ 買うリストに追加</button>`;
   const wid=(list.find(m=>m.wid)||{}).wid;
   return h+linksHTML(c,wid)+'</section>';
 }
 function openPair(M,pair,clientX){
+  curM=M;curPair=pair;curX=clientX;
   const cells=CELLS[M.day+'_'+st.hall]||{};
   const here=MARKERS.filter(m=>m.day===M.day&&m.hall===st.hall&&m.pair===pair);
   const sps=['a','b'].map(ab=>pair+ab).filter(sp=>cells[sp]||here.some(m=>m.space===sp));
@@ -580,10 +633,14 @@ function openPair(M,pair,clientX){
 function closeTip(){tip.hidden=true;for(const m of Object.values(MAPS))m.sel.style.display='none'}
 tip.addEventListener('click',e=>{
   if(e.target.closest('.tip-x'))return closeTip();
+  const ad=e.target.closest('[data-add]');
+  if(ad){const cells=CELLS[curM.day+'_'+st.hall]||{};addSpace(curM,ad.dataset.add,cells[ad.dataset.add]);openPair(curM,curPair,curX);return}
+  const dl=e.target.closest('[data-del]');
+  if(dl){delItem(dl.dataset.del);if(curM&&curPair)openPair(curM,curPair,curX);return}
   const a=e.target.closest('a[data-card]');
   if(a){e.preventDefault();showCard(a.dataset.card)}
 });
-addEventListener('keydown',e=>{if(e.key==='Escape')closeTip()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeTip();const f=$('#finp');if(f)f.hidden=true}});
 
 /* ---------- controls ---------- */
 function press(btns,on){btns.forEach(b=>b.setAttribute('aria-pressed',String(b===on)))}
@@ -630,6 +687,9 @@ function showCard(code){
 
 /* ---------- list ---------- */
 const grid=$('#grid'),cards=$$('.card');
+function rmCard(code){const el=document.getElementById('c-'+code);if(!el)return;const ix=cards.indexOf(el);if(ix>=0)cards.splice(ix,1);el.remove()}
+EDIT.del.forEach(rmCard);
+grid.addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){e.preventDefault();delItem(d.dataset.del)}});
 const lf={q:'',day:'3',place:'all',cat:null,sort:'space'};
 const pnum=c=>c.dataset.price===''?null:+c.dataset.price;
 const SORTS={
@@ -673,6 +733,33 @@ $$('#fplace button').forEach(b=>b.onclick=()=>{lf.place=b.dataset.place;syncList
 $$('#chips .chip').forEach(b=>b.onclick=()=>{lf.cat=lf.cat===b.dataset.c?null:b.dataset.c;syncListUI();applyList()});
 $('#reset').onclick=()=>{Object.assign(lf,{q:'',day:'all',place:'all',cat:null});syncListUI();applyList()};
 grid.addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(b)jumpTo(b.closest('.card'))});
+
+/* ---------- 確定・書き出し ---------- */
+const finp=$('#finp'),finlist=$('#finlist');
+const finalList=()=>MARKERS.filter(m=>m.type==='item')
+  .sort((a,b)=>(a.day+a.hall+a.space).localeCompare(b.day+b.hall+b.space,'ja'));
+$('#fin').onclick=()=>{
+  const list=finalList();
+  $('#finp b').textContent=`買うリスト（確定） ${list.length}件`;
+  finlist.innerHTML=`<table><thead><tr><th>日</th><th>ホール</th><th>スペース</th><th>サークル</th><th>頒布物</th><th>価格</th></tr></thead><tbody>${
+    list.map(m=>`<tr><td>${m.day}日目</td><td>${esc(HALLNAME[m.hall]||'')}</td><td>${esc(m.space)}</td><td>${esc(m.circle||'')}</td><td>${esc(m.title)}</td><td>${esc(fmtPrice(m.price))}</td></tr>`).join('')
+  }</tbody></table>`;
+  finp.hidden=false;
+};
+$('#finclose').onclick=()=>finp.hidden=true;
+finp.addEventListener('click',e=>{if(e.target===finp)finp.hidden=true});
+$('#fintext').onclick=()=>{
+  const t=finalList().map(m=>`${m.day}日目 ${HALLNAME[m.hall]||''} ${m.space} | ${m.circle||''} | ${m.title} | ${fmtPrice(m.price)}`).join('\n');
+  navigator.clipboard.writeText(t).then(()=>{$('#fintext').textContent='コピーしました'});
+};
+$('#finjson').onclick=()=>{
+  const data={del:[...EDIT.del],add:Object.values(EDIT.add),
+    items:finalList().map(m=>({code:m.img,day:m.day,hall:m.hall,space:m.space,circle:m.circle,title:m.title,price:m.price,url:m.url}))};
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:'application/json'}));
+  a.download='comiket-list.json';a.click();
+};
+$('#finreset').onclick=()=>{if(confirm('手動の追加・削除を全部リセットしますか？（確定前の状態に戻ります）')){localStorage.removeItem('c109edit');location.reload()}};
 
 renderAll(true);syncListUI();applyList();
 </script>
