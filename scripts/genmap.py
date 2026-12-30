@@ -239,7 +239,7 @@ b,.num{font-variant-numeric:tabular-nums}
 .minimap .viewport{position:absolute;border:2px solid var(--pin);background:rgba(255,61,129,.12);pointer-events:none}
 
 /* info panel */
-#tip{position:absolute;z-index:40;top:12px;right:32px;width:min(370px,calc(100% - 64px));max-height:calc(100% - 24px);display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line2);border-radius:var(--r);box-shadow:0 14px 40px rgba(0,0,0,.6);font-size:.82rem}
+#tip{position:fixed;z-index:200;top:96px;right:32px;width:min(370px,calc(100% - 64px));max-height:calc(100% - 24px);display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line2);border-radius:var(--r);box-shadow:0 14px 40px rgba(0,0,0,.6);font-size:.82rem}
 #tip.left{right:auto;left:32px}
 .tip-head{display:flex;align-items:center;gap:8px;padding:10px 12px 8px 14px;border-bottom:1px solid var(--line)}
 .tip-head .where{font-size:.74rem;color:var(--sub)}
@@ -328,6 +328,13 @@ button.loc:hover{border-color:var(--sel);background:rgba(34,211,238,.08)}
 .note{font-size:.72rem;color:var(--sub);margin:0;line-height:1.6}
 footer{color:var(--mute);font-size:.74rem;padding-bottom:40px}
 
+.maps2{display:grid;grid-template-columns:repeat(auto-fit,minmax(560px,1fr));gap:14px;margin-top:14px}
+.mpane{min-width:0}
+.mtitle{margin:0 0 8px;font-size:1rem;display:flex;align-items:baseline;gap:8px}
+.mtitle small{color:var(--mute);font-weight:400}
+.mtitle .mcount{margin-left:auto;font-size:.72rem;color:var(--mute);font-weight:400}
+.mtitle.d2{color:#7ec8f5}.mtitle.d3{color:#e0a4ff}
+.mapframe .mapscroll{max-height:62vh}
 @media (max-width:720px){
   .wrap,.mapframe{padding:0 12px}
   .bar .wrap{gap:8px 14px}
@@ -356,8 +363,6 @@ footer{color:var(--mute);font-size:.74rem;padding-bottom:40px}
 
 <section id="map">
   <div class="bar"><div class="wrap">
-    <div class="grp"><span class="lbl">日付</span>
-      <div class="seg day" role="group" aria-label="日付">__DAYBTNS__</div></div>
     <div class="grp"><span class="lbl">ホール</span>
       <div class="seg hall" role="group" aria-label="ホール">__HALLBTNS__</div></div>
     <div class="grp"><span class="lbl">凡例</span>
@@ -369,18 +374,37 @@ footer{color:var(--mute);font-size:.74rem;padding-bottom:40px}
     <button type="button" class="linkbtn" id="tolist" title="表示中の日付・ホールで一覧を絞り込む">このホールを一覧で ↓</button>
   </div></div>
 
-  <div class="mapframe">
-    <div class="mapscroll" id="ms"><div class="sizer" id="sz"><div class="canvas" id="cv"></div></div></div>
-    <div class="mapui zoomctl" aria-label="ズーム">
-      <button type="button" id="zi" title="拡大">＋</button>
-      <button type="button" id="zo" title="縮小">−</button>
-      <button type="button" id="zf" title="ホール全体を表示" style="font-size:.7rem">全体</button>
-      <div class="zl" id="zl">100%</div>
+  <div class="wrap maps2">
+    <div class="mpane">
+      <h3 class="mtitle d2">2日目 <small>12/30（水）</small><b class="mcount" id="mc2"></b></h3>
+      <div class="mapframe">
+        <div class="mapscroll" id="ms2"><div class="sizer" id="sz2"><div class="canvas" id="cv2"></div></div></div>
+        <div class="mapui zoomctl" aria-label="ズーム">
+          <button type="button" id="zi2" title="拡大">＋</button>
+          <button type="button" id="zo2" title="縮小">−</button>
+          <button type="button" id="zf2" title="ホール全体を表示" style="font-size:.7rem">全体</button>
+          <div class="zl" id="zl2">100%</div>
+        </div>
+        <div class="mapui hint">ドラッグで移動 · Ctrl+ホイールでズーム · スペースをクリックで詳細</div>
+        <div class="mapui minimap" id="mm2" title="クリックで移動"><div class="mmcanvas" id="mmc2"></div><div class="viewport" id="vp2"></div></div>
+      </div>
     </div>
-    <div class="mapui hint">ドラッグで移動 · Ctrl+ホイール／ピンチ／ダブルクリックでズーム · スペースをクリックで詳細</div>
-    <div class="mapui minimap" id="mm" title="クリックで移動"><div class="mmcanvas" id="mmc"></div><div class="viewport" id="vp"></div></div>
-    <div id="tip" role="dialog" aria-label="スペース情報" hidden></div>
+    <div class="mpane">
+      <h3 class="mtitle d3">3日目 <small>12/31（木）</small><b class="mcount" id="mc3"></b></h3>
+      <div class="mapframe">
+        <div class="mapscroll" id="ms3"><div class="sizer" id="sz3"><div class="canvas" id="cv3"></div></div></div>
+        <div class="mapui zoomctl" aria-label="ズーム">
+          <button type="button" id="zi3" title="拡大">＋</button>
+          <button type="button" id="zo3" title="縮小">−</button>
+          <button type="button" id="zf3" title="ホール全体を表示" style="font-size:.7rem">全体</button>
+          <div class="zl" id="zl3">100%</div>
+        </div>
+        <div class="mapui hint">ドラッグで移動 · Ctrl+ホイールでズーム · スペースをクリックで詳細</div>
+        <div class="mapui minimap" id="mm3" title="クリックで移動"><div class="mmcanvas" id="mmc3"></div><div class="viewport" id="vp3"></div></div>
+      </div>
+    </div>
   </div>
+  <div id="tip" role="dialog" aria-label="スペース情報" hidden></div>
 </section>
 
 <section id="list">
@@ -419,10 +443,10 @@ const DAYLABEL=__DAYLABEL__;
 const TS=513,CW=60,CH=80,ZMAX=2.5;
 const TYPELABEL={item:'購入候補',fav:'お気に入り',hit:'趣味ヒット'};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const st={day:'2',hall:'e123',layers:{item:true,fav:true,hit:true},scale:1,fit:1,W:0,H:0,MM:.05};
-const cv=$('#cv'),sz=$('#sz'),ms=$('#ms'),tip=$('#tip'),mm=$('#mm'),mmc=$('#mmc'),vp=$('#vp');
+const st={hall:'e123',layers:{item:true,fav:true,hit:true}};
+const tip=$('#tip');
 const mk=c=>{const d=document.createElement('div');d.className=c;return d};
-const hi=mk('hicell'),sel=mk('selcell'),ping=mk('ping');
+const narrow=()=>innerWidth<=720;
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function safeUrl(u){u=String(u||'').trim();return /^https?:\/\//i.test(u)?esc(u):''}
 function fmtPrice(p){return typeof p==='number'?p.toLocaleString('ja-JP')+'円':(p||'')}
@@ -433,106 +457,97 @@ MARKERS.forEach((m,i)=>{m.i=i;m.pair=m.space.replace(/[ab]+$/,'')});
 const PRI={hit:0,fav:1,item:2};
 
 /* ---------- map ---------- */
-function visibleMarkers(){return MARKERS.filter(m=>m.day===st.day&&m.hall===st.hall&&st.layers[m.type])}
-function tilesHTML(extra=''){
-  const d=HALLS[st.day+'_'+st.hall];let h='<div class="tiles">';
-  for(let x=0;x<d.cols;x++)for(let y=0;y<d.rows;y++)
-    h+=`<img class="tile" src="assets/map/Day${st.day}_${st.hall}/${x}-${y}.png" style="left:${x*TS}px;top:${y*TS}px;${extra}" draggable="false" alt="">`;
-  return h+'</div>';
-}
-function renderMap(resetView){
-  const d=HALLS[st.day+'_'+st.hall];st.W=d.cols*TS;st.H=d.rows*TS;
-  let h=tilesHTML();
-  visibleMarkers().sort((a,b)=>PRI[a.type]-PRI[b.type]).forEach(m=>{
-    h+=`<div class="pin ${m.type}" style="left:${m.x}px;top:${m.y}px" data-i="${m.i}" title="${esc(m.space+'  '+m.title)}"></div>`;
-  });
-  cv.style.width=st.W+'px';cv.style.height=st.H+'px';
-  cv.innerHTML=h;cv.append(hi,sel,ping);hi.style.display='none';
-  renderMini();updateCounts();
-  computeFit();
-  if(resetView){closeTip();st.scale=defaultScale();applyScale();centerOn(st.W/2,st.H/2)}
-  else{if(st.scale<st.fit)st.scale=st.fit;applyScale()}
-  updVP();
-}
-function computeFit(){st.fit=Math.min(ms.clientWidth/st.W,ms.clientHeight/st.H)}
-// PCはホール全体、スマホは高さ合わせ（横スクロール）で開く
-const narrow=()=>innerWidth<=720;
-function defaultScale(){return narrow()?Math.min(1,Math.max(st.fit,ms.clientHeight/st.H)):st.fit}
-function applyScale(){
-  sz.style.width=st.W*st.scale+'px';sz.style.height=st.H*st.scale+'px';
-  cv.style.transform=`scale(${st.scale})`;cv.style.setProperty('--inv',1/st.scale);
-  mm.hidden=st.scale<=st.fit*1.03;
-  $('#zl').textContent=Math.round(st.scale*100)+'%';
-}
-// (cx,cy)=画面座標を固定点にしてズーム
-function zoomTo(ns,cx,cy){
-  const r=ms.getBoundingClientRect();
-  if(cx==null){cx=r.left+ms.clientWidth/2;cy=r.top+ms.clientHeight/2}
-  ns=Math.max(st.fit,Math.min(ZMAX,ns));
-  const c0=cv.getBoundingClientRect(),px=(cx-c0.left)/st.scale,py=(cy-c0.top)/st.scale;
-  st.scale=ns;applyScale();
-  const c1=cv.getBoundingClientRect();
-  ms.scrollLeft+=c1.left+px*ns-cx;ms.scrollTop+=c1.top+py*ns-cy;
-  updVP();
-}
-// マップ座標(x,y)をビューポートの(fx,fy)割合の位置へ
-function centerOn(x,y,fx=.5,fy=.5){
-  const r=ms.getBoundingClientRect(),c=cv.getBoundingClientRect();
-  ms.scrollLeft+=c.left+x*st.scale-(r.left+ms.clientWidth*fx);
-  ms.scrollTop+=c.top+y*st.scale-(r.top+ms.clientHeight*fy);
-}
-function renderMini(){
-  st.MM=Math.min(200/st.W,170/st.H);
-  let h=tilesHTML(`width:${TS}px;height:${TS}px`);
-  visibleMarkers().forEach(m=>{
-    const r=m.type==='hit'?22:40,c=m.type==='item'?'#ff3d81':(m.type==='fav'?'#3b82f6':'#ff9f43');
-    h+=`<div style="position:absolute;left:${m.x-r}px;top:${m.y-r}px;width:${2*r}px;height:${2*r}px;border-radius:50%;background:${c}"></div>`;
-  });
-  mmc.style.width=st.W+'px';mmc.style.height=st.H+'px';mmc.innerHTML=h;
-  mmc.style.transform=`scale(${st.MM})`;
-  mm.style.width=st.W*st.MM+'px';mm.style.height=st.H*st.MM+'px';
-}
-function updVP(){
-  const c=cv.getBoundingClientRect(),r=ms.getBoundingClientRect(),k=st.MM/st.scale;
-  vp.style.left=(r.left-c.left)*k+'px';vp.style.top=(r.top-c.top)*k+'px';
-  vp.style.width=ms.clientWidth*k+'px';vp.style.height=ms.clientHeight*k+'px';
-}
-ms.addEventListener('scroll',updVP,{passive:true});
-mm.addEventListener('click',e=>{const r=mm.getBoundingClientRect();centerOn((e.clientX-r.left)/st.MM,(e.clientY-r.top)/st.MM)});
-$('#zi').onclick=()=>zoomTo(st.scale*1.5);
-$('#zo').onclick=()=>zoomTo(st.scale/1.5);
-$('#zf').onclick=()=>{zoomTo(st.fit);centerOn(st.W/2,st.H/2)};
-ms.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();zoomTo(st.scale*Math.exp(-e.deltaY*.01),e.clientX,e.clientY)},{passive:false});
-ms.addEventListener('dblclick',e=>{e.preventDefault();zoomTo(st.scale*2,e.clientX,e.clientY)});
-addEventListener('resize',()=>{computeFit();if(st.scale<st.fit){st.scale=st.fit;applyScale()}updVP()});
+function makeMap(day){
+  const M={day,ms:$('#ms'+day),sz:$('#sz'+day),cv:$('#cv'+day),
+    mm:$('#mm'+day),mmc:$('#mmc'+day),vp:$('#vp'+day),
+    scale:1,fit:1,W:0,H:0,MM:.05,hi:mk('hicell'),sel:mk('selcell'),ping:mk('ping')};
+  const visible=()=>MARKERS.filter(m=>m.day===day&&m.hall===st.hall&&st.layers[m.type]);
+  const tiles=extra=>{const d=HALLS[day+'_'+st.hall];let h='<div class="tiles">';
+    for(let x=0;x<d.cols;x++)for(let y=0;y<d.rows;y++)
+      h+=`<img class="tile" src="assets/map/Day${day}_${st.hall}/${x}-${y}.png" style="left:${x*TS}px;top:${y*TS}px;${extra}" draggable="false" alt="">`;
+    return h+'</div>'};
+  const computeFit=()=>{M.fit=Math.min(M.ms.clientWidth/M.W,M.ms.clientHeight/M.H)};
+  const defaultScale=()=>narrow()?Math.min(1,Math.max(M.fit,M.ms.clientHeight/M.H)):M.fit;
+  const applyScale=()=>{
+    M.sz.style.width=M.W*M.scale+'px';M.sz.style.height=M.H*M.scale+'px';
+    M.cv.style.transform=`scale(${M.scale})`;M.cv.style.setProperty('--inv',1/M.scale);
+    M.mm.hidden=M.scale<=M.fit*1.03;
+    $('#zl'+day).textContent=Math.round(M.scale*100)+'%'};
+  const centerOn=(x,y,fx=.5,fy=.5)=>{
+    const r=M.ms.getBoundingClientRect(),c=M.cv.getBoundingClientRect();
+    M.ms.scrollLeft+=c.left+x*M.scale-(r.left+M.ms.clientWidth*fx);
+    M.ms.scrollTop+=c.top+y*M.scale-(r.top+M.ms.clientHeight*fy)};
+  const zoomTo=(ns,cx,cy)=>{
+    const r=M.ms.getBoundingClientRect();
+    if(cx==null){cx=r.left+M.ms.clientWidth/2;cy=r.top+M.ms.clientHeight/2}
+    ns=Math.max(M.fit,Math.min(ZMAX,ns));
+    const c0=M.cv.getBoundingClientRect(),px=(cx-c0.left)/M.scale,py=(cy-c0.top)/M.scale;
+    M.scale=ns;applyScale();
+    const c1=M.cv.getBoundingClientRect();
+    M.ms.scrollLeft+=c1.left+px*ns-cx;M.ms.scrollTop+=c1.top+py*ns-cy;
+    updVP()};
+  const renderMini=()=>{
+    M.MM=Math.min(200/M.W,170/M.H);
+    let h=tiles(`width:${TS}px;height:${TS}px`);
+    visible().forEach(m=>{
+      const r=m.type==='hit'?22:40,c=m.type==='item'?'#ff3d81':(m.type==='fav'?'#3b82f6':'#ff9f43');
+      h+=`<div style="position:absolute;left:${m.x-r}px;top:${m.y-r}px;width:${2*r}px;height:${2*r}px;border-radius:50%;background:${c}"></div>`});
+    M.mmc.style.width=M.W+'px';M.mmc.style.height=M.H+'px';M.mmc.innerHTML=h;
+    M.mmc.style.transform=`scale(${M.MM})`;
+    M.mm.style.width=M.W*M.MM+'px';M.mm.style.height=M.H*M.MM+'px'};
+  const updVP=()=>{
+    const c=M.cv.getBoundingClientRect(),r=M.ms.getBoundingClientRect(),k=M.MM/M.scale;
+    M.vp.style.left=(r.left-c.left)*k+'px';M.vp.style.top=(r.top-c.top)*k+'px';
+    M.vp.style.width=M.ms.clientWidth*k+'px';M.vp.style.height=M.ms.clientHeight*k+'px'};
+  M.centerOn=centerOn;M.zoomTo=zoomTo;
+  M.recalc=()=>{computeFit();if(M.scale<M.fit){M.scale=M.fit;applyScale()}updVP()};
+  M.render=function(resetView){
+    const d=HALLS[day+'_'+st.hall];M.W=d.cols*TS;M.H=d.rows*TS;
+    let h=tiles();
+    visible().sort((a,b)=>PRI[a.type]-PRI[b.type]).forEach(m=>{
+      h+=`<div class="pin ${m.type}" style="left:${m.x}px;top:${m.y}px" data-i="${m.i}" title="${esc(m.space+'  '+m.title)}"></div>`});
+    M.cv.style.width=M.W+'px';M.cv.style.height=M.H+'px';
+    M.cv.innerHTML=h;M.cv.append(M.hi,M.sel,M.ping);M.hi.style.display='none';
+    renderMini();computeFit();
+    if(resetView){closeTip();M.scale=defaultScale();applyScale();centerOn(M.W/2,M.H/2)}
+    else{if(M.scale<M.fit)M.scale=M.fit;applyScale()}
+    updVP()};
 
-// ドラッグで移動（マウスのみ。タッチはネイティブスクロール）
-let drag=null,dragged=false;
-ms.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;dragged=false;drag={x:e.clientX,y:e.clientY,l:ms.scrollLeft,t:ms.scrollTop}});
-addEventListener('pointermove',e=>{
-  if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-  if(!dragged&&Math.hypot(dx,dy)>4){dragged=true;ms.classList.add('dragging')}
-  if(dragged){ms.scrollLeft=drag.l-dx;ms.scrollTop=drag.t-dy}
-});
-addEventListener('pointerup',()=>{drag=null;ms.classList.remove('dragging')});
+  M.ms.addEventListener('scroll',updVP,{passive:true});
+  M.mm.addEventListener('click',e=>{const r=M.mm.getBoundingClientRect();centerOn((e.clientX-r.left)/M.MM,(e.clientY-r.top)/M.MM)});
+  $('#zi'+day).onclick=()=>zoomTo(M.scale*1.5);
+  $('#zo'+day).onclick=()=>zoomTo(M.scale/1.5);
+  $('#zf'+day).onclick=()=>{zoomTo(M.fit);centerOn(M.W/2,M.H/2)};
+  M.ms.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();zoomTo(M.scale*Math.exp(-e.deltaY*.01),e.clientX,e.clientY)},{passive:false});
+  M.ms.addEventListener('dblclick',e=>{e.preventDefault();zoomTo(M.scale*2,e.clientX,e.clientY)});
 
-function cellAt(e){const r=cv.getBoundingClientRect();return [Math.floor((e.clientX-r.left)/st.scale/CW),Math.floor((e.clientY-r.top)/st.scale/CH)]}
-cv.addEventListener('mousemove',e=>{
-  if(drag&&dragged)return;
-  const [cx,cy]=cellAt(e),pair=LOC[st.hall].get(cx+','+cy);
-  hi.style.display=pair?'block':'none';
-  if(pair){hi.style.left=cx*CW+'px';hi.style.top=cy*CH+'px'}
-});
-cv.addEventListener('mouseleave',()=>hi.style.display='none');
-cv.addEventListener('click',e=>{
-  if(dragged)return;
-  const pin=e.target.closest('.pin');
-  let pair;
-  if(pin)pair=MARKERS[+pin.dataset.i].pair;
-  else{const [cx,cy]=cellAt(e);pair=LOC[st.hall].get(cx+','+cy)}
-  if(!pair){closeTip();return}
-  openPair(pair,e.clientX);
-});
+  let drag=null,dragged=false;
+  M.ms.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;dragged=false;drag={x:e.clientX,y:e.clientY,l:M.ms.scrollLeft,t:M.ms.scrollTop}});
+  addEventListener('pointermove',e=>{
+    if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+    if(!dragged&&Math.hypot(dx,dy)>4){dragged=true;M.ms.classList.add('dragging')}
+    if(dragged){M.ms.scrollLeft=drag.l-dx;M.ms.scrollTop=drag.t-dy}});
+  addEventListener('pointerup',()=>{drag=null;M.ms.classList.remove('dragging')});
+
+  const cellAt=e=>{const r=M.cv.getBoundingClientRect();return [Math.floor((e.clientX-r.left)/M.scale/CW),Math.floor((e.clientY-r.top)/M.scale/CH)]};
+  M.cv.addEventListener('mousemove',e=>{
+    if(dragged)return;
+    const [cx,cy]=cellAt(e),pair=LOC[st.hall].get(cx+','+cy);
+    M.hi.style.display=pair?'block':'none';
+    if(pair){M.hi.style.left=cx*CW+'px';M.hi.style.top=cy*CH+'px'}});
+  M.cv.addEventListener('mouseleave',()=>M.hi.style.display='none');
+  M.cv.addEventListener('click',e=>{
+    if(dragged)return;
+    const pin=e.target.closest('.pin');
+    let pair;
+    if(pin)pair=MARKERS[+pin.dataset.i].pair;
+    else{const [cx,cy]=cellAt(e);pair=LOC[st.hall].get(cx+','+cy)}
+    if(!pair){closeTip();return}
+    openPair(M,pair,e.clientX)});
+  return M;
+}
+const MAPS={'2':makeMap('2'),'3':makeMap('3')};
+addEventListener('resize',()=>{MAPS[2].recalc();MAPS[3].recalc()});
 
 /* ---------- info panel ---------- */
 function linksHTML(c,wid){
@@ -563,20 +578,20 @@ function spaceSection(sp,c,list){
   const wid=(list.find(m=>m.wid)||{}).wid;
   return h+linksHTML(c,wid)+'</section>';
 }
-function openPair(pair,clientX){
-  const cells=CELLS[st.day+'_'+st.hall]||{};
-  const here=MARKERS.filter(m=>m.day===st.day&&m.hall===st.hall&&m.pair===pair);
+function openPair(M,pair,clientX){
+  const cells=CELLS[M.day+'_'+st.hall]||{};
+  const here=MARKERS.filter(m=>m.day===M.day&&m.hall===st.hall&&m.pair===pair);
   const sps=['a','b'].map(ab=>pair+ab).filter(sp=>cells[sp]||here.some(m=>m.space===sp));
   let body=sps.map(sp=>spaceSection(sp,cells[sp],here.filter(m=>m.space===sp))).join('');
   if(!sps.length)body=`<section class="tc"><div class="tc-head"><span class="sp">${esc(pair)}</span></div><p class="empty">このスペースに配置されたサークルはありません。</p></section>`;
-  tip.innerHTML=`<div class="tip-head"><span class="where">${st.day}日目 ${esc(DAYLABEL[st.day])} · ${esc(HALLNAME[st.hall])} · ${esc(pair)}</span><button type="button" class="tip-x" aria-label="閉じる">×</button></div><div class="tip-scroll">${body}</div>`;
-  const r=ms.getBoundingClientRect();
-  tip.classList.toggle('left',clientX-r.left>r.width/2);
+  tip.innerHTML=`<div class="tip-head"><span class="where">${M.day}日目 ${esc(DAYLABEL[M.day])} · ${esc(HALLNAME[st.hall])} · ${esc(pair)}</span><button type="button" class="tip-x" aria-label="閉じる">×</button></div><div class="tip-scroll">${body}</div>`;
+  tip.classList.toggle('left',clientX>innerWidth/2);
   tip.hidden=false;tip.querySelector('.tip-scroll').scrollTop=0;
+  MAPS[2].sel.style.display='none';MAPS[3].sel.style.display='none';
   const l=SLOC[st.hall][pair];
-  if(l){sel.style.left=l[0]*CW+'px';sel.style.top=l[1]*CH+'px';sel.style.display='block'}
+  if(l){M.sel.style.left=l[0]*CW+'px';M.sel.style.top=l[1]*CH+'px';M.sel.style.display='block'}
 }
-function closeTip(){tip.hidden=true;sel.style.display='none'}
+function closeTip(){tip.hidden=true;MAPS[2].sel.style.display='none';MAPS[3].sel.style.display='none'}
 tip.addEventListener('click',e=>{
   if(e.target.closest('.tip-x'))return closeTip();
   const a=e.target.closest('a[data-card]');
@@ -587,38 +602,38 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeTip()});
 /* ---------- controls ---------- */
 function press(btns,on){btns.forEach(b=>b.setAttribute('aria-pressed',String(b===on)))}
 function updateCounts(){
-  const cnt=(f)=>MARKERS.filter(f).length;
+  const cnt=f=>MARKERS.filter(f).length;
   $$('.seg.hall button').forEach(b=>{
-    const n=cnt(m=>m.type==='item'&&m.day===st.day&&m.hall===b.dataset.hall);
-    b.querySelector('b').textContent=n;b.classList.toggle('zero',!n);
-    b.title=`${st.day}日目 ${HALLNAME[b.dataset.hall]}：購入候補 ${n}件`;
-  });
-  $$('.lg').forEach(b=>b.querySelector('b').textContent=cnt(m=>m.type===b.dataset.layer&&m.day===st.day&&m.hall===st.hall));
+    const n2=cnt(m=>m.type==='item'&&m.day==='2'&&m.hall===b.dataset.hall);
+    const n3=cnt(m=>m.type==='item'&&m.day==='3'&&m.hall===b.dataset.hall);
+    b.querySelector('b').textContent=n2+n3;b.classList.toggle('zero',!(n2+n3));
+    b.title=`${HALLNAME[b.dataset.hall]}：購入候補 2日目${n2}件・3日目${n3}件`});
+  $$('.lg').forEach(b=>b.querySelector('b').textContent=cnt(m=>m.type===b.dataset.layer&&m.hall===st.hall));
+  $('#mc2').textContent='購入候補 '+cnt(m=>m.type==='item'&&m.day==='2'&&m.hall===st.hall)+'件';
+  $('#mc3').textContent='購入候補 '+cnt(m=>m.type==='item'&&m.day==='3'&&m.hall===st.hall)+'件';
 }
-function setDay(d){if(st.day===d)return;st.day=d;press($$('.seg.day button'),$(`.seg.day button[data-day="${d}"]`));closeTip();renderMap(false)}
-function setHall(h){if(st.hall===h)return;st.hall=h;press($$('.seg.hall button'),$(`.seg.hall button[data-hall="${h}"]`));renderMap(true)}
-$$('.seg.day button').forEach(b=>b.onclick=()=>setDay(b.dataset.day));
+function renderAll(reset){MAPS[2].render(reset);MAPS[3].render(reset);updateCounts()}
+function setHall(h){if(st.hall===h)return;st.hall=h;press($$('.seg.hall button'),$(`.seg.hall button[data-hall="${h}"]`));closeTip();renderAll(true)}
 $$('.seg.hall button').forEach(b=>b.onclick=()=>setHall(b.dataset.hall));
 $$('.lg').forEach(b=>b.onclick=()=>{
-  const k=b.dataset.layer;st.layers[k]=!st.layers[k];b.setAttribute('aria-pressed',String(st.layers[k]));renderMap(false);
+  const k=b.dataset.layer;st.layers[k]=!st.layers[k];b.setAttribute('aria-pressed',String(st.layers[k]));renderAll(false);
 });
 $('#tolist').onclick=()=>{
-  lf.day=st.day;lf.place=st.hall;syncListUI();applyList();
+  lf.day='all';lf.place=st.hall;syncListUI();applyList();
   $('#list').scrollIntoView({behavior:'smooth'});
 };
 
 // 一覧カード → マップ
 function jumpTo(card){
-  const d=card.dataset;
-  if(d.sday!==st.day)setDay(d.sday);
+  const d=card.dataset,M=MAPS[d.sday];
+  if(!M)return;
   if(d.hall!==st.hall)setHall(d.hall);
-  (narrow()?$('.mapframe'):$('#map')).scrollIntoView({behavior:'smooth'});
-  if(st.scale<.7)zoomTo(1);
-  centerOn(+d.x,+d.y,.5,narrow()?.22:.5);
-  ping.style.left=d.x+'px';ping.style.top=d.y+'px';
-  ping.classList.remove('on');void ping.offsetWidth;ping.classList.add('on');
-  const r=ms.getBoundingClientRect();
-  openPair(d.pair,r.left+r.width*.4);
+  M.ms.closest('.mpane').scrollIntoView({behavior:'smooth',block:'center'});
+  if(M.scale<.7)M.zoomTo(1);
+  M.centerOn(+d.x,+d.y,.5,narrow()?.22:.5);
+  M.ping.style.left=d.x+'px';M.ping.style.top=d.y+'px';
+  M.ping.classList.remove('on');void M.ping.offsetWidth;M.ping.classList.add('on');
+  openPair(M,d.pair,innerWidth*.4);
 }
 function showCard(code){
   const c=document.getElementById('c-'+code);if(!c)return;
@@ -673,7 +688,7 @@ $$('#chips .chip').forEach(b=>b.onclick=()=>{lf.cat=lf.cat===b.dataset.c?null:b.
 $('#reset').onclick=()=>{Object.assign(lf,{q:'',day:'all',place:'all',cat:null});syncListUI();applyList()};
 grid.addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(b)jumpTo(b.closest('.card'))});
 
-renderMap(true);syncListUI();applyList();
+renderAll(true);syncListUI();applyList();
 </script>
 </body></html>'''
 
